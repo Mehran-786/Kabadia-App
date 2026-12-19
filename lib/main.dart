@@ -101,7 +101,15 @@ class _AuthGateState extends State<AuthGate> {
     }
     if (_error != null) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Online Kabadiwala')),
+        appBar: AppBar(
+          title: const Text('Online Kabadiwala'),
+          actions: [
+            TextButton(
+              onPressed: () => db.auth.signOut(),
+              child: const Text('Log out', style: TextStyle(color: Colors.white)),
+            ),
+          ],
+        ),
         body: ErrorView(message: _error!, onRetry: _loadProfile),
       );
     }
