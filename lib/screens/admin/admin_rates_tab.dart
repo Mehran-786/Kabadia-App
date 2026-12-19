@@ -1,0 +1,115 @@
+import 'package:flutter/material.dart';
+import '../../models/misc_models.dart';
+import '../../services/rate_service.dart';
+import '../../services/supabase_service.dart';
+import '../../theme/app_theme.dart';
+import '../../utils/format.dart';
+import '../../widgets/dialogs.dart';
+import '../../widgets/kb_widgets.dart';
+import '../../widgets/state_views.dart';
+
+// Admin: set the market rate of each material. The newest row of a material is
+// today's rate; "Undo" deletes it and brings the previous rate back.
+class AdminRatesTab extends StatefulWidget {
+  const AdminRatesTab({super.key});
+
+  @override
+  State<AdminRatesTab> createState() => _AdminRatesTabState();
+}
+
+class _AdminRatesTabState extends State<AdminRatesTab> {
+  late Future<List<Rate>> _future;
+
+  @override
+  void initState() {
+    super.initState();
+    _future = RateService.history();
+  }
+
+  void _reload() => setState(() => _future = RateService.history());
+
+  Future<void> _set(String material) async {
+    final value = await askAmount(
+      context,
+      title: 'New rate: ${materialName(material)}',
+      label: 'Rs per kg',
+      min: 0.01,
+      max: 1000000,
+    );
+    if (value == null) return;
+    try {
+      await RateService.add(material, value);
+      if (mounted) showSnack(context, 'Rate updated');
+      _reload();
+    } catch (e) {
+      if (mounted) showSnack(context, errorText(e), error: true);
+    }
+  }
+
+  Future<void> _undo(Rate latest) async {
+    final ok = await confirmDialog(context, 'Undo rate', 'Delete the latest rate of ${materialName(latest.material)} and use the previous one?');
+    if (!ok) return;
+    try {
+      await RateService.delete(latest.id);
+      if (mounted) showSnack(context, 'Latest rate removed');
+      _reload();
+    } catch (e) {
+      if (mounted) showSnack(context, errorText(e), error: true);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureView<List<Rate>>(
+      future: _future,
+      onRetry: _reload,
+      builder: (context, history) {
+        // history is newest first, so the first row of each material is the current rate
+        final latest = <String, Rate>{};
+        for (final r in history) {
+          latest.putIfAbsent(r.material, () => r);
+        }
+        return RefreshIndicator(
+          onRefresh: () async => _reload(),
+          child: ListView(
+            padding: const EdgeInsets.all(12),
+            children: [
+              for (final m in materialKeys)
+                Card(
+                  child: ListTile(
+                    leading: MaterialAvatar(m),
+                    title: Text(materialName(m), style: const TextStyle(fontWeight: FontWeight.w800)),
+                    subtitle: Text(latest[m] == null ? 'No rate set' : '${money(latest[m]!.ratePerKg)}/kg  -  ${formatDate(latest[m]!.createdAt)}'),
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (latest[m] != null)
+                          IconButton(
+                            tooltip: 'Undo latest',
+                            icon: const Icon(Icons.undo, color: AppColors.red),
+                            onPressed: () => _undo(latest[m]!),
+                          ),
+                        IconButton(
+                          tooltip: 'Set new rate',
+                          icon: const Icon(Icons.edit, color: AppColors.green700),
+                          onPressed: () => _set(m),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              const SectionTitle('Rate history'),
+              for (final r in history.take(30))
+                ListTile(
+                  dense: true,
+                  leading: const Icon(Icons.history, size: 18),
+                  title: Text('${materialName(r.material)}: ${money(r.ratePerKg)}/kg'),
+                  trailing: Text(formatDate(r.createdAt), style: const TextStyle(fontSize: 11, color: AppColors.muted)),
+                ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}

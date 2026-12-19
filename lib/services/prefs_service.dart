@@ -1,0 +1,29 @@
+import 'package:shared_preferences/shared_preferences.dart';
+
+// SharedPreferences is used only for small settings, never as the database.
+class PrefsService {
+  static Future<String> savedEmail() async {
+    final p = await SharedPreferences.getInstance();
+    return p.getString('saved_email') ?? '';
+  }
+
+  static Future<void> saveEmail(String email) async {
+    final p = await SharedPreferences.getInstance();
+    if (email.isEmpty) {
+      await p.remove('saved_email');
+    } else {
+      await p.setString('saved_email', email);
+    }
+  }
+
+  // Shows the welcome slides only the first time.
+  static Future<bool> seenWelcome() async {
+    final p = await SharedPreferences.getInstance();
+    return p.getBool('seen_welcome') ?? false;
+  }
+
+  static Future<void> setSeenWelcome() async {
+    final p = await SharedPreferences.getInstance();
+    await p.setBool('seen_welcome', true);
+  }
+}
