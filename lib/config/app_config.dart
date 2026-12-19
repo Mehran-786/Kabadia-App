@@ -2,8 +2,8 @@
 // Replace both values with the ones from: Supabase Dashboard > Project Settings > API.
 // Use the "anon public" key. NEVER put the service_role key in the app.
 class AppConfig {
-  static const String supabaseUrl = 'https://YOUR-PROJECT-ID.supabase.co';
-  static const String supabaseAnonKey = 'YOUR-SUPABASE-ANON-KEY';
+  static const String supabaseUrl = 'https://giswcnwbufyjdnqmzkoa.supabase.co';
+  static const String supabaseAnonKey = 'sb_publishable_hBdz8rfE6InccyV5QUb6PQ_kqU3J3r5';
 
   // True once the two values above were replaced.
   static bool get isConfigured =>
