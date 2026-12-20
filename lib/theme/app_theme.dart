@@ -11,7 +11,6 @@ class AppColors {
   static const Color limeDark = Color(0xFF7CC52B);
   static const Color accent = Color(0xFFE8823A);
   static const Color accent600 = Color(0xFFC8611A);
-  static const Color accent100 = Color(0xFFFCEBDC);
   static const Color red = Color(0xFFB3261E);
   static const Color red100 = Color(0xFFFDE7E5);
   static const Color blue = Color(0xFF1D5FA8);
