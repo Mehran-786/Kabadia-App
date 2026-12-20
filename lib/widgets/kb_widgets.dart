@@ -45,6 +45,7 @@ class StatusChip extends StatelessWidget {
       case 'approved':
       case 'completed':
       case 'resolved':
+      case 'paid':
         break;
       case 'accepted':
       case 'on_the_way':
@@ -54,6 +55,7 @@ class StatusChip extends StatelessWidget {
         break;
       case 'weighed':
       case 'pending':
+      case 'requested':
         bg = AppColors.yellow100;
         fg = AppColors.yellow700;
         break;

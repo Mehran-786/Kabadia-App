@@ -13,6 +13,12 @@ class PhotoService {
     return x == null ? null : File(x.path);
   }
 
+  // One picture from the gallery (used for payment screenshots).
+  static Future<File?> pickOneFromGallery() async {
+    final x = await _picker.pickImage(source: ImageSource.gallery, maxWidth: 1600, imageQuality: 85);
+    return x == null ? null : File(x.path);
+  }
+
   static Future<List<File>> pickFromGallery() async {
     final xs = await _picker.pickMultiImage(maxWidth: 1600, imageQuality: 80, limit: 8);
     return xs.map((x) => File(x.path)).toList();

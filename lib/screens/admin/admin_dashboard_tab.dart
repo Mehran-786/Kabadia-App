@@ -5,6 +5,7 @@ import '../../theme/app_theme.dart';
 import '../../utils/format.dart';
 import '../../widgets/kb_widgets.dart';
 import '../../widgets/state_views.dart';
+import 'wallet_requests_screen.dart';
 
 // Admin hub: the main numbers and shortcuts to the other tabs.
 class AdminDashboardTab extends StatefulWidget {
@@ -26,7 +27,9 @@ class _AdminDashboardTabState extends State<AdminDashboardTab> {
 
   Future<Map<String, dynamic>> _load() async {
     await ListingService.expireOld();
-    return AdminService.stats();
+    final stats = await AdminService.stats();
+    stats['pending_wallet'] = await AdminService.pendingWalletRequests();
+    return stats;
   }
 
   void _reload() => setState(() => _future = _load());
@@ -59,6 +62,11 @@ class _AdminDashboardTabState extends State<AdminDashboardTab> {
                       icon: Icons.verified_user_outlined,
                       color: AppColors.accent600),
                   StatCard(label: 'Open disputes', value: '${s['open_disputes']}', icon: Icons.report_problem_outlined, color: AppColors.red),
+                  StatCard(
+                      label: 'Wallet requests',
+                      value: '${s['pending_wallet']}',
+                      icon: Icons.account_balance_wallet_outlined,
+                      color: AppColors.accent600),
                 ],
               ),
               const SizedBox(height: 8),
@@ -72,6 +80,15 @@ class _AdminDashboardTabState extends State<AdminDashboardTab> {
                     child: OutlinedButton(onPressed: () => widget.goToTab(3), child: const Text('Disputes')),
                   ),
                 ],
+              ),
+              const SizedBox(height: 8),
+              OutlinedButton.icon(
+                onPressed: () async {
+                  await Navigator.push(context, MaterialPageRoute(builder: (_) => const WalletRequestsScreen()));
+                  _reload();
+                },
+                icon: const Icon(Icons.account_balance_wallet_outlined),
+                label: const Text('Top-ups and withdrawals'),
               ),
               const SectionTitle('Users'),
               Card(

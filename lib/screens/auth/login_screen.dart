@@ -68,7 +68,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   children: [
                     Image.asset('assets/images/logo-mark.png', height: 84),
                     const SizedBox(height: 12),
-                    const Text('Online Kabadiwala',
+                    const Text('Kabadiya',
                         textAlign: TextAlign.center,
                         style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900, color: AppColors.green900)),
                     const Text('Turn your scrap into cash',

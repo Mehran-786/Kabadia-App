@@ -71,6 +71,7 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
 
   // Runs one action with the busy flag, shows the result and reloads.
   Future<void> _run(Future<void> Function() action, String doneMessage) async {
+    if (_busy) return; // ignore repeated taps while a request is running
     setState(() => _busy = true);
     try {
       await action();

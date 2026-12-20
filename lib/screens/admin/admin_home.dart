@@ -9,6 +9,7 @@ import 'admin_users_tab.dart';
 import 'analytics_tab.dart';
 import 'activity_screen.dart';
 import 'transactions_screen.dart';
+import 'wallet_requests_screen.dart';
 
 // Admin home: BottomNavigationBar (5 tabs) + Drawer (listings, payments, activity log).
 class AdminHome extends StatefulWidget {
@@ -41,6 +42,7 @@ class _AdminHomeState extends State<AdminHome> {
         user: widget.user,
         extra: [
           DrawerEntry(Icons.list_alt, 'All listings', () => const AdminListingsScreen()),
+          DrawerEntry(Icons.account_balance_wallet_outlined, 'Wallet requests', () => const WalletRequestsScreen()),
           DrawerEntry(Icons.receipt_long, 'Payments', () => const TransactionsScreen()),
           DrawerEntry(Icons.monitor_heart_outlined, 'Activity log', () => const ActivityScreen()),
         ],

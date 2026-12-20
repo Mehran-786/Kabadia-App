@@ -1,3 +1,6 @@
+import 'dart:io';
+import 'package:supabase_flutter/supabase_flutter.dart';
+import '../config/app_config.dart';
 import '../models/listing.dart';
 import '../models/wallet.dart';
 import 'supabase_service.dart';
@@ -14,8 +17,59 @@ class WalletService {
     return rows.map((r) => LedgerEntry.fromMap(r)).toList();
   }
 
-  static Future<void> withdraw(double amount) async {
-    await db.rpc('withdraw_money', params: {'p_amount': amount});
+  // Collector: send a top-up request. The wallet changes only after the admin approves it.
+  // The screenshot goes to the private bucket first, inside my own folder.
+  static Future<void> requestTopup({
+    required double amount,
+    required String senderName,
+    required String transactionId,
+    required File screenshot,
+  }) async {
+    final path = '$myId/${DateTime.now().microsecondsSinceEpoch}.jpg';
+    await db.storage
+        .from(AppConfig.proofBucket)
+        .upload(path, screenshot, fileOptions: const FileOptions(contentType: 'image/jpeg'));
+    try {
+      await db.rpc('submit_topup', params: {
+        'p_amount': amount,
+        'p_sender': senderName,
+        'p_txn': transactionId,
+        'p_path': path,
+      });
+    } catch (e) {
+      await db.storage.from(AppConfig.proofBucket).remove([path]); // do not keep a proof without a request
+      rethrow;
+    }
+  }
+
+  static Future<List<TopupRequest>> myTopups() async {
+    final rows = await db.from('topup_requests').select('*, profiles:collector_id(full_name, email, phone)').eq('collector_id', myId).order('created_at', ascending: false);
+    return rows.map((r) => TopupRequest.fromMap(r)).toList();
+  }
+
+  // A temporary link to a private payment screenshot (the owner and the admin can ask for it).
+  static Future<String> proofUrl(String path) => db.storage.from(AppConfig.proofBucket).createSignedUrl(path, 600);
+
+  // Money leaves the wallet at once; the admin then sends it to this account.
+  static Future<void> withdraw({
+    required double amount,
+    required String method,
+    required String accountTitle,
+    required String accountNumber,
+    String bankName = '',
+  }) async {
+    await db.rpc('request_withdrawal', params: {
+      'p_amount': amount,
+      'p_method': method,
+      'p_title': accountTitle,
+      'p_number': accountNumber,
+      'p_bank': bankName,
+    });
+  }
+
+  static Future<List<Withdrawal>> myWithdrawals() async {
+    final rows = await db.from('withdrawals').select('*, profiles:user_id(full_name, email, phone)').eq('user_id', myId).order('created_at', ascending: false).limit(50);
+    return rows.map((r) => Withdrawal.fromMap(r)).toList();
   }
 
   // Past payments of the logged-in user (as seller or as collector), with ratings.

@@ -41,7 +41,13 @@ class AppDrawer extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Image.asset('assets/images/logo-wordmark.webp', height: 34, errorBuilder: (c, e, s) => const SizedBox()),
+                Row(
+                  children: [
+                    ClipRRect(borderRadius: BorderRadius.circular(8), child: Image.asset('assets/images/logo-mark.png', height: 36)),
+                    const SizedBox(width: 10),
+                    const Text('Kabadiya', style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.w900)),
+                  ],
+                ),
                 const SizedBox(height: 14),
                 Text(user.fullName, style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w800)),
                 Text(user.email, style: const TextStyle(color: Colors.white70, fontSize: 13)),

@@ -6,6 +6,7 @@ import '../../theme/app_theme.dart';
 import '../../utils/format.dart';
 import '../../widgets/kb_widgets.dart';
 import '../../widgets/state_views.dart';
+import '../admin/wallet_requests_screen.dart';
 import 'listing_detail_screen.dart';
 
 class NotificationsScreen extends StatefulWidget {
@@ -32,6 +33,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       case 'bid_accepted':
         return Icons.gavel;
       case 'payment':
+      case 'topup':
+      case 'topup_request':
         return Icons.account_balance_wallet_outlined;
       case 'dispute':
         return Icons.report_problem_outlined;
@@ -41,6 +44,15 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         return Icons.chat_bubble_outline;
     }
     return Icons.notifications_outlined;
+  }
+
+  // A new top-up request opens the admin's request list; other notifications open their listing.
+  void _open(AppNotification n) {
+    if (n.kind == 'topup_request') {
+      Navigator.push(context, MaterialPageRoute(builder: (_) => const WalletRequestsScreen()));
+    } else if (n.listingId != null) {
+      Navigator.push(context, MaterialPageRoute(builder: (_) => ListingDetailScreen(listingId: n.listingId!)));
+    }
   }
 
   Future<void> _markAll() async {
@@ -95,12 +107,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                       title: Text(n.title, style: TextStyle(fontWeight: n.isRead ? FontWeight.w500 : FontWeight.w800)),
                       subtitle: Text('${n.body}${n.body.isEmpty ? '' : '\n'}${formatDate(n.createdAt)}'),
                       isThreeLine: n.body.isNotEmpty,
-                      onTap: n.listingId == null
-                          ? null
-                          : () => Navigator.push(
-                                context,
-                                MaterialPageRoute(builder: (_) => ListingDetailScreen(listingId: n.listingId!)),
-                              ),
+                      onTap: () => _open(n),
                     ),
                   ),
                 );

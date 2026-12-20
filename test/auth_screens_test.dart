@@ -12,7 +12,7 @@ void main() {
   testWidgets('Login form shows validation errors when empty', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: LoginScreen()));
     await tester.pumpAndSettle();
-    expect(find.text('Online Kabadiwala'), findsOneWidget);
+    expect(find.text('Kabadiya'), findsOneWidget);
     await tester.tap(find.text('Log in'));
     await tester.pump();
     expect(find.text('Enter your email'), findsOneWidget);

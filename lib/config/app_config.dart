@@ -12,4 +12,7 @@ class AppConfig {
 
   // Name of the Supabase Storage bucket created by supabase/schema.sql.
   static const String photoBucket = 'listing-photos';
+
+  // Private bucket for top-up payment screenshots (see supabase/wallet_topup.sql).
+  static const String proofBucket = 'topup-proofs';
 }

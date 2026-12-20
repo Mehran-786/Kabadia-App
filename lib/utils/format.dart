@@ -14,6 +14,11 @@ const Map<String, String> statusNames = {
   'arrived': 'Collector arrived', 'weighed': 'Weighed, needs approval', 'disputed': 'In dispute',
   'completed': 'Completed', 'cancelled': 'Cancelled', 'expired': 'Expired',
   'pending': 'Pending', 'approved': 'Approved', 'rejected': 'Rejected', 'resolved': 'Resolved',
+  'requested': 'Requested', 'paid': 'Paid',
+};
+
+const Map<String, String> payoutMethodNames = {
+  'easypaisa': 'Easypaisa', 'jazzcash': 'JazzCash', 'bank': 'Bank account',
 };
 
 const Map<String, String> roleNames = {

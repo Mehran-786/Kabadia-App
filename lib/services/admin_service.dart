@@ -19,6 +19,41 @@ class AdminService {
     await db.rpc('admin_top_up', params: {'p_user': userId, 'p_amount': amount});
   }
 
+  // ---- top-up requests and withdrawals (the admin reads all rows; RLS allows only admins) ----
+
+  static Future<List<TopupRequest>> topups() async {
+    final rows = await db.from('topup_requests').select('*, profiles:collector_id(full_name, email, phone)').order('created_at', ascending: false).limit(200);
+    return rows.map((r) => TopupRequest.fromMap(r)).toList();
+  }
+
+  static Future<void> approveTopup(String id) async {
+    await db.rpc('approve_topup', params: {'p_id': id});
+  }
+
+  static Future<void> rejectTopup(String id, String reason) async {
+    await db.rpc('reject_topup', params: {'p_id': id, 'p_reason': reason});
+  }
+
+  static Future<List<Withdrawal>> withdrawals() async {
+    final rows = await db.from('withdrawals').select('*, profiles:user_id(full_name, email, phone)').order('created_at', ascending: false).limit(200);
+    return rows.map((r) => Withdrawal.fromMap(r)).toList();
+  }
+
+  static Future<void> payWithdrawal(String id, String reference) async {
+    await db.rpc('admin_pay_withdrawal', params: {'p_id': id, 'p_reference': reference});
+  }
+
+  static Future<void> rejectWithdrawal(String id, String reason) async {
+    await db.rpc('admin_reject_withdrawal', params: {'p_id': id, 'p_reason': reason});
+  }
+
+  // How many wallet requests wait for the admin (shown on the admin hub).
+  static Future<int> pendingWalletRequests() async {
+    final t = await db.from('topup_requests').select('id').eq('status', 'pending');
+    final w = await db.from('withdrawals').select('id').eq('status', 'requested');
+    return t.length + w.length;
+  }
+
   static Future<Map<String, dynamic>> stats() async {
     final r = await db.rpc('admin_stats');
     return Map<String, dynamic>.from(r as Map);

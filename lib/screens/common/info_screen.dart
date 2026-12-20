@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../../theme/app_theme.dart';
 
 // Change this to your own support address.
-const String supportEmail = 'support@kabadiwala.example';
+const String supportEmail = 'support@kabadiya.example';
 
 // About / How it works / Contact (from the extra reference project "kabadiya").
 class InfoScreen extends StatelessWidget {
@@ -27,7 +27,7 @@ class InfoScreen extends StatelessWidget {
       length: 3,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('Online Kabadiwala'),
+          title: const Text('Kabadiya'),
           bottom: const TabBar(
             indicatorColor: AppColors.lime,
             labelColor: AppColors.lime,
@@ -42,7 +42,7 @@ class InfoScreen extends StatelessWidget {
               children: [
                 Center(child: Image.asset('assets/images/logo-mark.png', height: 90)),
                 const SizedBox(height: 12),
-                const Text('Online Kabadiwala',
+                const Text('Kabadiya',
                     textAlign: TextAlign.center, style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900)),
                 const SizedBox(height: 12),
                 const Text(

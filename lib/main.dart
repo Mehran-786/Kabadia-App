@@ -18,16 +18,16 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // Connect to Supabase (set the URL and key in lib/config/app_config.dart).
   await Supabase.initialize(url: AppConfig.supabaseUrl, publishableKey: AppConfig.supabaseAnonKey);
-  runApp(const KabadiwalaApp());
+  runApp(const KabadiyaApp());
 }
 
-class KabadiwalaApp extends StatelessWidget {
-  const KabadiwalaApp({super.key});
+class KabadiyaApp extends StatelessWidget {
+  const KabadiyaApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Online Kabadiwala',
+      title: 'Kabadiya',
       debugShowCheckedModeBanner: false,
       theme: buildTheme(),
       home: const AuthGate(),
@@ -102,7 +102,7 @@ class _AuthGateState extends State<AuthGate> {
     if (_error != null) {
       return Scaffold(
         appBar: AppBar(
-          title: const Text('Online Kabadiwala'),
+          title: const Text('Kabadiya'),
           actions: [
             TextButton(
               onPressed: () => db.auth.signOut(),

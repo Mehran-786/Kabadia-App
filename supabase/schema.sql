@@ -1,5 +1,5 @@
 -- =====================================================================
--- Online Kabadiwala - Supabase schema (PostgreSQL)
+-- Kabadiya - Supabase schema (PostgreSQL)
 -- Run this whole file once in: Supabase Dashboard > SQL Editor > New query.
 -- It is safe to run again (it drops and re-creates functions/policies).
 -- Contents: 1 tables, 2 helper functions, 3 RPC functions (atomic

@@ -1,12 +1,20 @@
 import 'package:flutter/material.dart';
 import '../models/listing.dart';
+import '../services/wallet_service.dart';
 import '../theme/app_theme.dart';
 import '../utils/format.dart';
+import '../utils/validators.dart';
 
 // Small AlertDialogs that ask for one thing and return it (or null if cancelled).
 
 // Collector enters the real weight of every material.
-Future<Map<String, double>?> askWeights(BuildContext context, List<ListingItem> items) {
+Future<Map<String, double>?> askWeights(BuildContext context, List<ListingItem> items) async {
+  // The pickup is paid from the collector's wallet, so show the balance (the dialog still works if this fails).
+  double? balance;
+  try {
+    balance = await WalletService.balance();
+  } catch (_) {}
+  if (!context.mounted) return null;
   final controllers = {for (final i in items) i.material: TextEditingController()};
   final formKey = GlobalKey<FormState>();
   return showDialog<Map<String, double>>(
@@ -19,6 +27,9 @@ Future<Map<String, double>?> askWeights(BuildContext context, List<ListingItem> 
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
+              if (balance != null)
+                Text('Your wallet balance: ${money(balance)}\nThe total is paid from it when the seller approves.',
+                    style: const TextStyle(color: AppColors.muted, fontSize: 13)),
               for (final i in items)
                 Padding(
                   padding: const EdgeInsets.only(top: 10),
@@ -96,22 +107,31 @@ Future<Map<String, dynamic>?> askRating(BuildContext context) {
   );
 }
 
-// Text of a dispute (at least 10 characters).
-Future<String?> askDisputeReason(BuildContext context) {
+// Asks for a piece of text (a reason, a transfer reference ...). Returns null when cancelled.
+Future<String?> askText(
+  BuildContext context, {
+  required String title,
+  required String label,
+  String yes = 'OK',
+  int minLength = 1,
+  String? tooShortMessage,
+  int maxLines = 3,
+  int maxLength = 500,
+}) {
   final controller = TextEditingController();
   final formKey = GlobalKey<FormState>();
   return showDialog<String>(
     context: context,
     builder: (ctx) => AlertDialog(
-      title: const Text('Raise a dispute'),
+      title: Text(title),
       content: Form(
         key: formKey,
         child: TextFormField(
           controller: controller,
-          maxLines: 4,
-          maxLength: 1000,
-          decoration: const InputDecoration(labelText: 'What went wrong?'),
-          validator: (v) => (v ?? '').trim().length < 10 ? 'Describe the problem in at least 10 characters' : null,
+          maxLines: maxLines,
+          maxLength: maxLength,
+          decoration: InputDecoration(labelText: label),
+          validator: (v) => Validators.minLength(v, minLength, tooShortMessage ?? 'This is required'),
         ),
       ),
       actions: [
@@ -120,12 +140,24 @@ Future<String?> askDisputeReason(BuildContext context) {
           onPressed: () {
             if (formKey.currentState!.validate()) Navigator.pop(ctx, controller.text.trim());
           },
-          child: const Text('Send to admin'),
+          child: Text(yes),
         ),
       ],
     ),
   );
 }
+
+// Text of a dispute (at least 10 characters).
+Future<String?> askDisputeReason(BuildContext context) => askText(
+      context,
+      title: 'Raise a dispute',
+      label: 'What went wrong?',
+      yes: 'Send to admin',
+      minLength: 10,
+      tooShortMessage: 'Describe the problem in at least 10 characters',
+      maxLines: 4,
+      maxLength: 1000,
+    );
 
 // A number (for withdraw, top-up, rate ...). min/max are checked.
 Future<double?> askAmount(BuildContext context, {required String title, required String label, double min = 1, double max = 10000000}) {
