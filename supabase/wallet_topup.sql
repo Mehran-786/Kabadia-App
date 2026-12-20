@@ -362,3 +362,17 @@ revoke execute on function set_status(uuid, text, text) from public, anon;
 revoke execute on function resolve_dispute(uuid, text, text) from public, anon;
 grant execute on function set_status(uuid, text, text) to authenticated;
 grant execute on function resolve_dispute(uuid, text, text) to authenticated;
+
+-- 13. Live updates: tell Supabase Realtime to send changes of these tables to the app.
+--     (Row Level Security still decides which rows each user receives.)
+do $$
+declare t text;
+begin
+  foreach t in array array['listings','listing_items','listing_photos','listing_events','bids','bid_items','messages',
+    'wallet_ledger','payments','disputes','ratings','schedules','notifications','topup_requests','withdrawals','profiles','rates']
+  loop
+    if not exists (select 1 from pg_publication_tables where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = t) then
+      execute format('alter publication supabase_realtime add table public.%I', t);
+    end if;
+  end loop;
+end $$;

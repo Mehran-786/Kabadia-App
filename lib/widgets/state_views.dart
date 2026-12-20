@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import '../services/realtime_service.dart';
 import '../services/supabase_service.dart';
 import '../theme/app_theme.dart';
 
@@ -63,52 +64,62 @@ class EmptyView extends StatelessWidget {
 }
 
 // Shows loading / error / content for any Future (a plain FutureBuilder inside).
-// It also refreshes itself every few seconds (calls onRetry), so new bids, payments and
-// status changes appear without pulling down. The old content stays on screen while it
-// reloads, so nothing blinks, and a failed refresh keeps the last good data.
+// It reloads itself (calls onRetry) the moment the database reports a change (see RealtimeService),
+// so new bids, payments and status changes appear at once. The old content stays on screen while it
+// reloads, so nothing blinks, and a failed reload keeps the last good data.
 class FutureView<T> extends StatefulWidget {
   final Future<T> future;
   final Widget Function(BuildContext context, T data) builder;
   final VoidCallback onRetry;
-  final Duration? refreshEvery; // null = no automatic refresh
-  const FutureView({
-    super.key,
-    required this.future,
-    required this.builder,
-    required this.onRetry,
-    this.refreshEvery = const Duration(seconds: 10),
-  });
+  final bool live; // false = do not follow live changes
+  const FutureView({super.key, required this.future, required this.builder, required this.onRetry, this.live = true});
 
   @override
   State<FutureView<T>> createState() => _FutureViewState<T>();
 }
 
 class _FutureViewState<T> extends State<FutureView<T>> {
-  Timer? _timer;
+  Timer? _debounce;
   T? _lastData;
   bool _hasData = false;
   bool _visible = true; // false while another screen covers this one
+  bool _missedChange = false; // a change arrived while this screen was covered
 
   @override
   void initState() {
     super.initState();
-    final every = widget.refreshEvery;
-    if (every != null) {
-      _timer = Timer.periodic(every, (_) {
-        if (mounted && _visible) widget.onRetry();
-      });
-    }
+    if (widget.live) RealtimeService.changes.addListener(_onChange);
   }
 
   @override
   void dispose() {
-    _timer?.cancel();
+    RealtimeService.changes.removeListener(_onChange);
+    _debounce?.cancel();
     super.dispose();
+  }
+
+  // Several changes often come together (one action writes to many tables): reload once.
+  void _onChange() {
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 300), () {
+      if (!mounted) return;
+      if (_visible) {
+        widget.onRetry();
+      } else {
+        _missedChange = true;
+      }
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     _visible = TickerMode.valuesOf(context).enabled;
+    if (_visible && _missedChange) {
+      _missedChange = false;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) widget.onRetry();
+      });
+    }
     return FutureBuilder<T>(
       future: widget.future,
       builder: (context, snapshot) {

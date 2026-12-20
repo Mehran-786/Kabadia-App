@@ -10,6 +10,7 @@ import 'screens/collector/collector_home.dart';
 import 'screens/seller/seller_home.dart';
 import 'services/auth_service.dart';
 import 'services/prefs_service.dart';
+import 'services/realtime_service.dart';
 import 'services/supabase_service.dart';
 import 'theme/app_theme.dart';
 import 'widgets/state_views.dart';
@@ -54,6 +55,7 @@ class _AuthGateState extends State<AuthGate> {
   void initState() {
     super.initState();
     _start();
+    RealtimeService.changes.addListener(_onDataChanged);
     // Runs again whenever the user logs in or out.
     _subscription = db.auth.onAuthStateChange.listen((data) {
       if (data.event == AuthChangeEvent.signedIn || data.event == AuthChangeEvent.signedOut) {
@@ -79,6 +81,11 @@ class _AuthGateState extends State<AuthGate> {
         _user = user;
         _loading = false;
       });
+      if (user == null) {
+        await RealtimeService.stop();
+      } else {
+        RealtimeService.start(); // live updates while logged in
+      }
     } catch (e) {
       if (!mounted) return;
       setState(() {
@@ -88,8 +95,28 @@ class _AuthGateState extends State<AuthGate> {
     }
   }
 
+  // Admin approved or rejected this account: show it at once (no "Check again" needed).
+  bool _checkingProfile = false;
+
+  Future<void> _onDataChanged() async {
+    final current = _user;
+    if (current == null || _loading || _checkingProfile) return;
+    _checkingProfile = true;
+    try {
+      final fresh = await AuthService.currentProfile();
+      if (!mounted || fresh == null) return;
+      if (fresh.verificationStatus != current.verificationStatus || fresh.role != current.role) {
+        setState(() => _user = fresh);
+      }
+    } catch (_) {
+      // a failed background check is ignored; the next change tries again
+    }
+    _checkingProfile = false;
+  }
+
   @override
   void dispose() {
+    RealtimeService.changes.removeListener(_onDataChanged);
     _subscription?.cancel();
     super.dispose();
   }

@@ -1,7 +1,7 @@
-import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../models/misc_models.dart';
 import '../../services/chat_service.dart';
+import '../../services/realtime_service.dart';
 import '../../services/supabase_service.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/format.dart';
@@ -21,7 +21,6 @@ class ChatScreen extends StatefulWidget {
 class _ChatScreenState extends State<ChatScreen> {
   final _textController = TextEditingController();
   final _scrollController = ScrollController();
-  Timer? _timer;
   List<ChatMessage> _messages = [];
   bool _loading = true;
   bool _sending = false;
@@ -31,17 +30,18 @@ class _ChatScreenState extends State<ChatScreen> {
   void initState() {
     super.initState();
     _load();
-    // Simple "live" chat: ask for new messages every 5 seconds.
-    _timer = Timer.periodic(const Duration(seconds: 5), (_) => _load(silent: true));
+    RealtimeService.changes.addListener(_onChange); // a new message arrives at once
   }
 
   @override
   void dispose() {
-    _timer?.cancel();
+    RealtimeService.changes.removeListener(_onChange);
     _textController.dispose();
     _scrollController.dispose();
     super.dispose();
   }
+
+  void _onChange() => _load(silent: true);
 
   Future<void> _load({bool silent = false}) async {
     try {
