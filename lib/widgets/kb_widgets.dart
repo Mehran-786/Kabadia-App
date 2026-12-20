@@ -34,7 +34,8 @@ Future<bool> confirmDialog(BuildContext context, String title, String message, {
 
 class StatusChip extends StatelessWidget {
   final String status;
-  const StatusChip(this.status, {super.key});
+  final String? label; // use when the status word would read wrongly (a dispute that is "open")
+  const StatusChip(this.status, {super.key, this.label});
 
   @override
   Widget build(BuildContext context) {
@@ -73,7 +74,7 @@ class StatusChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(20)),
-      child: Text(statusName(status), style: TextStyle(color: fg, fontSize: 12, fontWeight: FontWeight.w700)),
+      child: Text(label ?? statusName(status), style: TextStyle(color: fg, fontSize: 12, fontWeight: FontWeight.w700)),
     );
   }
 }

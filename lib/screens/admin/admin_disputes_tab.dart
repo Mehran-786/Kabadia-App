@@ -50,7 +50,6 @@ class _AdminDisputesTabState extends State<AdminDisputesTab> {
       ),
     );
     final note = noteController.text.trim();
-    noteController.dispose();
     if (ok != true) return;
     try {
       await DisputeService.resolve(d.id, outcome, note);
@@ -58,6 +57,7 @@ class _AdminDisputesTabState extends State<AdminDisputesTab> {
       _reload();
     } catch (e) {
       if (mounted) showSnack(context, errorText(e), error: true);
+      _reload(); // the dispute may already be settled: show the fresh list
     }
   }
 
@@ -79,7 +79,7 @@ class _AdminDisputesTabState extends State<AdminDisputesTab> {
                 children: [
                   Row(children: [
                     Expanded(child: Text(d.place.isEmpty ? 'Listing' : d.place, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16))),
-                    StatusChip(d.status),
+                    StatusChip(d.status, label: d.status == 'open' ? 'Open dispute' : 'Resolved'),
                   ]),
                   Text('Raised by ${d.raisedByName} on ${formatDate(d.createdAt)}', style: const TextStyle(color: AppColors.muted, fontSize: 12)),
                   if (d.totalAmount != null) Text('Amount: ${money(d.totalAmount)}', style: const TextStyle(fontWeight: FontWeight.w700)),

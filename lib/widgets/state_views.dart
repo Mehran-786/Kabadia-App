@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import '../services/supabase_service.dart';
 import '../theme/app_theme.dart';
@@ -62,20 +63,62 @@ class EmptyView extends StatelessWidget {
 }
 
 // Shows loading / error / content for any Future (a plain FutureBuilder inside).
-class FutureView<T> extends StatelessWidget {
+// It also refreshes itself every few seconds (calls onRetry), so new bids, payments and
+// status changes appear without pulling down. The old content stays on screen while it
+// reloads, so nothing blinks, and a failed refresh keeps the last good data.
+class FutureView<T> extends StatefulWidget {
   final Future<T> future;
   final Widget Function(BuildContext context, T data) builder;
   final VoidCallback onRetry;
-  const FutureView({super.key, required this.future, required this.builder, required this.onRetry});
+  final Duration? refreshEvery; // null = no automatic refresh
+  const FutureView({
+    super.key,
+    required this.future,
+    required this.builder,
+    required this.onRetry,
+    this.refreshEvery = const Duration(seconds: 10),
+  });
+
+  @override
+  State<FutureView<T>> createState() => _FutureViewState<T>();
+}
+
+class _FutureViewState<T> extends State<FutureView<T>> {
+  Timer? _timer;
+  T? _lastData;
+  bool _hasData = false;
+  bool _visible = true; // false while another screen covers this one
+
+  @override
+  void initState() {
+    super.initState();
+    final every = widget.refreshEvery;
+    if (every != null) {
+      _timer = Timer.periodic(every, (_) {
+        if (mounted && _visible) widget.onRetry();
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
+    _visible = TickerMode.valuesOf(context).enabled;
     return FutureBuilder<T>(
-      future: future,
+      future: widget.future,
       builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.done && !snapshot.hasError) {
+          _lastData = snapshot.data as T;
+          _hasData = true;
+        }
+        if (_hasData) return widget.builder(context, _lastData as T);
         if (snapshot.connectionState != ConnectionState.done) return const LoadingView();
-        if (snapshot.hasError) return ErrorView(message: errorText(snapshot.error!), onRetry: onRetry);
-        return builder(context, snapshot.data as T);
+        return ErrorView(message: errorText(snapshot.error!), onRetry: widget.onRetry);
       },
     );
   }

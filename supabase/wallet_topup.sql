@@ -287,3 +287,78 @@ revoke execute on function log_act(uuid, text, text) from authenticated;
 revoke execute on function ledger_reference() from authenticated;
 revoke all on all tables in schema public from anon;
 grant select on rates, current_rates to anon;
+
+-- 12. Dispute fixes.
+--     a) Cancelling a listing as admin also closes its open dispute.
+--     b) Resolving a dispute whose listing is already cancelled / expired / completed just closes it
+--        (before, it failed with "This listing has just changed" and the dispute stayed open forever).
+create or replace function set_status(p_listing uuid, p_status text, p_note text) returns void
+language plpgsql security definer set search_path = public as $$
+declare l listings; v_collector uuid;
+begin
+  select * into l from listings where id = p_listing for update;
+  if not found then raise exception 'Listing not found'; end if;
+  select collector_id into v_collector from bids where id = l.accepted_bid_id;
+  if p_status = 'cancelled' then
+    if is_admin() then
+      if l.status in ('completed','cancelled','expired') then raise exception 'This listing is already closed'; end if;
+    elsif l.seller_id <> auth.uid() then raise exception 'Only the seller can cancel this listing';
+    elsif l.status not in ('open','accepted') then raise exception 'You can only cancel before the collector is on the way';
+    end if;
+    perform change_status(p_listing, l.status, 'cancelled', auth.uid(), coalesce(p_note, ''));
+    update bids set status = 'rejected', updated_at = now() where listing_id = p_listing;
+    update disputes set status = 'resolved', outcome = 'cancel', resolution_note = 'Listing cancelled by admin',
+      resolved_by = auth.uid(), resolved_at = now() where listing_id = p_listing and status = 'open';
+    if v_collector is not null then
+      perform notify(v_collector, 'cancelled', 'Pickup cancelled', 'This listing was cancelled', p_listing);
+    end if;
+  elsif p_status in ('on_the_way','arrived') then
+    if v_collector is distinct from auth.uid() then raise exception 'Only the chosen collector can do this'; end if;
+    if p_status = 'on_the_way' and l.status <> 'accepted' then raise exception 'Listing must be accepted first'; end if;
+    if p_status = 'arrived' and l.status <> 'on_the_way' then raise exception 'Mark on the way first'; end if;
+    perform change_status(p_listing, l.status, p_status, auth.uid(), coalesce(p_note, ''));
+    perform notify(l.seller_id, 'pickup', case p_status when 'on_the_way' then 'Collector is on the way' else 'Collector has arrived' end, '', p_listing);
+  else
+    raise exception 'Unknown status';
+  end if;
+end $$;
+
+create or replace function resolve_dispute(p_dispute uuid, p_outcome text, p_note text) returns void
+language plpgsql security definer set search_path = public as $$
+declare d disputes; v_status text;
+begin
+  if not is_admin() then raise exception 'Admin only'; end if;
+  select * into d from disputes where id = p_dispute for update;
+  if not found then raise exception 'Dispute not found'; end if;
+  if d.status <> 'open' then raise exception 'This dispute is already resolved'; end if;
+  select status into v_status from listings where id = d.listing_id for update;
+  if v_status in ('cancelled','expired','completed') then
+    update disputes set status = 'resolved', outcome = case when v_status = 'completed' then 'payout' else 'cancel' end,
+      resolution_note = coalesce(nullif(trim(p_note), ''), 'Listing was already ' || v_status),
+      resolved_by = auth.uid(), resolved_at = now() where id = d.id;
+    perform notify(d.raised_by, 'dispute', 'Your dispute was closed', 'The listing was already ' || v_status, d.listing_id);
+    return;
+  end if;
+  if p_outcome = 'payout' then
+    perform do_payout(d.listing_id);
+  elsif p_outcome = 'cancel' then
+    perform change_status(d.listing_id, v_status, 'cancelled', auth.uid(), 'Cancelled by admin after dispute');
+    update bids set status = 'rejected', updated_at = now() where listing_id = d.listing_id;
+  else
+    raise exception 'Outcome must be payout or cancel';
+  end if;
+  update disputes set status = 'resolved', outcome = p_outcome, resolution_note = coalesce(p_note, ''),
+    resolved_by = auth.uid(), resolved_at = now() where id = d.id;
+  perform notify(d.raised_by, 'dispute', 'Your dispute was resolved', 'Outcome: ' || p_outcome, d.listing_id);
+end $$;
+
+-- Repair disputes that were left open on an already settled listing.
+update disputes set status = 'resolved',
+  outcome = case when (select status from listings where id = disputes.listing_id) = 'completed' then 'payout' else 'cancel' end,
+  resolution_note = 'Listing was already settled', resolved_at = now()
+where status = 'open' and listing_id in (select id from listings where status in ('cancelled','expired','completed'));
+
+revoke execute on function set_status(uuid, text, text) from public, anon;
+revoke execute on function resolve_dispute(uuid, text, text) from public, anon;
+grant execute on function set_status(uuid, text, text) to authenticated;
+grant execute on function resolve_dispute(uuid, text, text) to authenticated;

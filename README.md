@@ -23,7 +23,7 @@ Navigation: `BottomNavigationBar` for the main pages of each role, `Drawer` for 
 3. **Database**: Supabase Dashboard -> SQL Editor -> New query -> paste all of `supabase/schema.sql` -> Run.
    It creates tables, relations, Row Level Security policies, the RPC functions (atomic payments), the
    `listing-photos` storage bucket + policies and starter market rates.
-   Then run **`supabase/wallet_topup.sql`** the same way (top-up requests, withdrawals with Easypaisa / JazzCash / bank
+   Then run **`supabase/wallet_topup.sql`** the same way (it also contains the dispute fixes) (top-up requests, withdrawals with Easypaisa / JazzCash / bank
    details, the private `topup-proofs` bucket, payment references, table privileges).
 4. **Auth settings** (Dashboard -> Authentication):
    - Sign In / Providers -> Email: for easy testing turn **"Confirm email" OFF** (if it stays ON the user must
@@ -32,9 +32,13 @@ Navigation: `BottomNavigationBar` for the main pages of each role, `Drawer` for 
      `Your code is {{ .Token }}` (the app asks for this 6 digit code).
 5. **Keys**: Dashboard -> Project Settings -> API. Copy **Project URL** and the **anon / publishable key** into
    `lib/config/app_config.dart`. Never use the `service_role` key in the app.
-6. **Google Maps key** (for the map pin picker and maps): create an Android key in Google Cloud Console
-   (Maps SDK for Android enabled) and put it in `android/app/src/main/AndroidManifest.xml`
-   instead of `YOUR_GOOGLE_MAPS_API_KEY`. Without a valid key the map area stays blank (everything else works).
+6. **Google Maps key** (map pin picker and maps): in Google Cloud Console enable **Maps SDK for Android** (billing must be linked),
+   create an API key and restrict it to the package `com.example.kabadiaapp` + your SHA-1. Put it in
+   `android/local.properties` (this file is git-ignored, so the key never reaches GitHub):
+   ```
+   MAPS_API_KEY=your-key-here
+   ```
+   The manifest reads it as `${MAPS_API_KEY}`. Without a key the map area stays blank (everything else works).
 7. **First admin**: register normally in the app, then run in the SQL Editor (replace the email):
    ```sql
    alter table profiles disable trigger protect_profile_trg;
