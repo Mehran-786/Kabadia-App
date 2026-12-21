@@ -1,9 +1,23 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kabadiaapp/models/bid.dart';
 import 'package:kabadiaapp/models/listing.dart';
+import 'package:kabadiaapp/services/material_service.dart';
 import 'package:kabadiaapp/utils/format.dart';
+import 'package:kabadiaapp/utils/validators.dart';
 
 void main() {
+  test('new material names become safe keys, Other items show the seller words', () {
+    expect(MaterialService.keyFromName('Old TV set'), 'old_tv_set');
+    expect(MaterialService.keyFromName('  LCD / LED  '), 'lcd_led');
+    expect(MaterialService.keyFromName('!!'), '');
+    expect(itemTitle('other', 'ceiling fan'), 'Other: ceiling fan');
+    expect(itemTitle('paper', 'newspapers'), 'Paper');
+    expect(materialKeys.last, 'other');
+    expect(Validators.rate('45'), isNull);
+    expect(Validators.rate('0'), isNotNull);
+    expect(Validators.rate('abc'), isNotNull);
+  });
+
   test('money() adds commas and handles decimals and negatives', () {
     expect(money(1400), 'Rs 1,400');
     expect(money(1234567.5), 'Rs 1,234,567.50');

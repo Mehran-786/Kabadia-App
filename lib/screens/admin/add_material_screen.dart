@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../services/material_service.dart';
+import '../../services/photo_service.dart';
 import '../../theme/app_theme.dart';
+import '../../utils/validators.dart';
 import '../../widgets/kb_widgets.dart';
 import '../../services/supabase_service.dart';
 
@@ -33,7 +35,7 @@ class _AddMaterialScreenState extends State<AddMaterialScreen> {
   }
 
   Future<void> _pick() async {
-    final x = await ImagePicker().pickImage(source: ImageSource.gallery, maxWidth: 800, imageQuality: 85);
+    final x = await PhotoService.pickPicture();
     if (x == null) return;
     final bytes = await x.readAsBytes();
     setState(() {
@@ -107,9 +109,7 @@ class _AddMaterialScreenState extends State<AddMaterialScreen> {
               textCapitalization: TextCapitalization.words,
               decoration: const InputDecoration(labelText: 'Material name (for example TV)', counterText: ''),
               validator: (v) {
-                final name = (v ?? '').trim();
-                if (name.length < 2) return 'Enter a name';
-                if (MaterialService.keyFromName(name).length < 2) return 'Use letters or numbers';
+                if (MaterialService.keyFromName(v ?? '').length < 2) return 'Enter a name with letters or numbers';
                 return null;
               },
             ),
@@ -118,12 +118,7 @@ class _AddMaterialScreenState extends State<AddMaterialScreen> {
               controller: _rate,
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
               decoration: const InputDecoration(labelText: 'Rate (Rs per kg)'),
-              validator: (v) {
-                final n = double.tryParse((v ?? '').trim());
-                if (n == null || n <= 0) return 'Enter a rate above 0';
-                if (n > 1000000) return 'Too high';
-                return null;
-              },
+              validator: Validators.rate,
             ),
             const SizedBox(height: 8),
             Text(

@@ -1,8 +1,7 @@
 import 'package:image_picker/image_picker.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
-
-import '../config/app_config.dart';
 import '../utils/format.dart';
+import 'photo_service.dart';
+import 'rate_service.dart';
 import 'supabase_service.dart';
 
 // Scrap materials (table "materials"). Everybody can read them, only the admin can add new ones.
@@ -12,13 +11,12 @@ class MaterialService {
   static Future<void> load() async {
     final rows = await db.from('materials').select().order('created_at', ascending: true).order('key', ascending: true);
     // built-in materials keep their usual order, the admin's new ones come after them
-    const builtIn = ['paper', 'books', 'cardboard', 'plastic', 'iron', 'aluminium', 'copper', 'ewaste'];
     final fromDb = rows.map((r) => r['key'] as String).toSet();
-    final keys = [for (final k in builtIn) if (fromDb.contains(k)) k];
+    final keys = [for (final k in builtInMaterials) if (fromDb.contains(k)) k];
     for (final r in rows) {
       final key = r['key'] as String;
       if (key == 'other') continue; // "Other" always stays last
-      if (!builtIn.contains(key)) keys.add(key);
+      if (!builtInMaterials.contains(key)) keys.add(key);
       materialNames[key] = r['name'] as String;
       final url = r['image_url'] as String?;
       if (url != null && url.isNotEmpty) materialImages[key] = url;
@@ -45,13 +43,10 @@ class MaterialService {
     if (picture != null) {
       // stored in the admin's own folder of the photo bucket
       final path = '$myId/materials/$key-${DateTime.now().millisecondsSinceEpoch}.jpg';
-      await db.storage
-          .from(AppConfig.photoBucket)
-          .uploadBinary(path, await picture.readAsBytes(), fileOptions: const FileOptions(contentType: 'image/jpeg'));
-      url = db.storage.from(AppConfig.photoBucket).getPublicUrl(path);
+      url = await PhotoService.uploadBytes(path, await picture.readAsBytes());
     }
     await db.from('materials').insert({'key': key, 'name': name.trim(), 'image_url': url, 'created_by': myId});
-    await db.from('rates').insert({'material': key, 'rate_per_kg': ratePerKg, 'set_by': myId});
+    await RateService.add(key, ratePerKg);
     await load();
   }
 }

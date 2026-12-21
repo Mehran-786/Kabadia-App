@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 import 'package:image_picker/image_picker.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../config/app_config.dart';
@@ -17,6 +18,17 @@ class PhotoService {
   static Future<File?> pickOneFromGallery() async {
     final x = await _picker.pickImage(source: ImageSource.gallery, maxWidth: 1600, imageQuality: 85);
     return x == null ? null : File(x.path);
+  }
+
+  // One picture as XFile (works on phones and on the web), used for material pictures.
+  static Future<XFile?> pickPicture() =>
+      _picker.pickImage(source: ImageSource.gallery, maxWidth: 800, imageQuality: 85);
+
+  // Uploads picture bytes to the photo bucket and returns the public web address.
+  static Future<String> uploadBytes(String path, List<int> bytes) async {
+    await db.storage.from(AppConfig.photoBucket).uploadBinary(path, Uint8List.fromList(bytes),
+        fileOptions: const FileOptions(contentType: 'image/jpeg'));
+    return urlOf(path);
   }
 
   static Future<List<File>> pickFromGallery() async {

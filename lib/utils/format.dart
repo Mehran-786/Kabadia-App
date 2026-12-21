@@ -2,9 +2,11 @@
 
 // Materials. These are the built-in ones; MaterialService.load() fills in the ones the admin added.
 // 'other' is always last: the seller types what it is in the description.
-final List<String> materialKeys = [
-  'paper', 'books', 'cardboard', 'plastic', 'iron', 'aluminium', 'copper', 'ewaste', 'other',
+const List<String> builtInMaterials = [
+  'paper', 'books', 'cardboard', 'plastic', 'iron', 'aluminium', 'copper', 'ewaste',
 ];
+
+final List<String> materialKeys = [...builtInMaterials, 'other'];
 
 final Map<String, String> materialNames = {
   'paper': 'Paper', 'books': 'Books', 'cardboard': 'Cardboard', 'plastic': 'Plastic',

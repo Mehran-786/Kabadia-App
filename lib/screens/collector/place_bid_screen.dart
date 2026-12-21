@@ -7,6 +7,7 @@ import '../../services/rate_service.dart';
 import '../../services/supabase_service.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/format.dart';
+import '../../utils/validators.dart';
 import '../../widgets/kb_widgets.dart';
 
 // Collector sends a sealed bid: one rate per kg for every material.
@@ -123,12 +124,7 @@ class _PlaceBidScreenState extends State<PlaceBidScreen> {
                             keyboardType: const TextInputType.numberWithOptions(decimal: true),
                             onChanged: (_) => setState(() {}),
                             decoration: const InputDecoration(labelText: 'Rs / kg'),
-                            validator: (v) {
-                              final n = double.tryParse((v ?? '').trim());
-                              if (n == null) return 'Enter rate';
-                              if (n < 0.01 || n > 1000000) return 'Invalid';
-                              return null;
-                            },
+                            validator: Validators.rate,
                           ),
                         ),
                       ],

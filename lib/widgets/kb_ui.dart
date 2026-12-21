@@ -323,68 +323,6 @@ class SectionHeader extends StatelessWidget {
   }
 }
 
-// White rounded group of rows with an icon and a chevron (settings style).
-class SettingsGroup extends StatelessWidget {
-  final List<SettingsRow> rows;
-  const SettingsGroup({super.key, required this.rows});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.symmetric(vertical: 6),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: AppColors.border),
-      ),
-      child: Column(
-        children: [
-          for (int i = 0; i < rows.length; i++) ...[if (i > 0) const Divider(indent: 56, endIndent: 16), rows[i]],
-        ],
-      ),
-    );
-  }
-}
-
-class SettingsRow extends StatelessWidget {
-  final IconData icon;
-  final String title;
-  final String? value;
-  final VoidCallback onTap;
-  final Color? color;
-  const SettingsRow({super.key, required this.icon, required this.title, required this.onTap, this.value, this.color});
-
-  @override
-  Widget build(BuildContext context) {
-    final c = color ?? AppColors.green900;
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(24),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
-        child: Row(
-          children: [
-            Icon(icon, size: 22, color: c),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Text(
-                title,
-                style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w600, color: c),
-              ),
-            ),
-            if (value != null)
-              Padding(
-                padding: const EdgeInsets.only(right: 6),
-                child: Text(value!, style: TextStyle(color: AppColors.muted, fontSize: 13)),
-              ),
-            Icon(Icons.chevron_right_rounded, color: c.withValues(alpha: 0.5)),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
 // Black card with a quote mark box, like "Every day is a new opportunity".
 class QuoteCard extends StatelessWidget {
   final String text;

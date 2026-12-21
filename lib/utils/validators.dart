@@ -13,6 +13,14 @@ class Validators {
     return null;
   }
 
+  // Rate in Rs per kg (bids and new materials).
+  static String? rate(String? v) {
+    final n = double.tryParse((v ?? '').trim());
+    if (n == null) return 'Enter rate';
+    if (n < 0.01 || n > 1000000) return 'Invalid rate';
+    return null;
+  }
+
   // Pakistani mobile wallet number: 03XXXXXXXXX.
   static String? mobileAccount(String? v) {
     final text = (v ?? '').replaceAll(' ', '');
