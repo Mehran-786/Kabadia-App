@@ -5,6 +5,7 @@ import '../../services/prefs_service.dart';
 import '../../services/supabase_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/kb_widgets.dart';
+import '../../widgets/math_captcha.dart';
 import 'forgot_password_screen.dart';
 import 'register_screen.dart';
 
@@ -17,6 +18,7 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
+  final _captchaKey = GlobalKey<MathCaptchaState>();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   bool _hidePassword = true;
@@ -48,6 +50,7 @@ class _LoginScreenState extends State<LoginScreen> {
       // AuthGate notices the new session and opens the right home screen.
     } catch (e) {
       if (mounted) showSnack(context, errorText(e), error: true);
+      _captchaKey.currentState?.refresh(); // a new sum for the next try
     }
     if (mounted) setState(() => _busy = false);
   }
@@ -69,7 +72,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     // mint card with the logo, like the big picture cards of the tutorial
                     Container(
                       height: 190,
-                      decoration: BoxDecoration(color: AppColors.lime, borderRadius: BorderRadius.circular(32)),
+                      decoration: BoxDecoration(gradient: AppColors.limeGradient, borderRadius: BorderRadius.circular(32)),
                       child: Stack(
                         alignment: Alignment.center,
                         children: [
@@ -159,7 +162,9 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: 4),
+                    MathCaptcha(key: _captchaKey),
+                    const SizedBox(height: 16),
                     BusyButton(text: 'Log in', busy: _busy, onPressed: _login, icon: Icons.arrow_forward_rounded),
                     const SizedBox(height: 12),
                     OutlinedButton(

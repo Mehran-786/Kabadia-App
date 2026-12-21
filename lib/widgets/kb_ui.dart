@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../screens/common/notifications_screen.dart';
 import '../services/notification_service.dart';
 import '../services/realtime_service.dart';
@@ -124,10 +125,12 @@ class PillTag extends StatelessWidget {
         children: [
           if (icon != null) ...[Icon(icon, size: 14, color: dark ? Colors.white : AppColors.green900), const SizedBox(width: 4)],
           Flexible(
-            child: Text(text,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: dark ? Colors.white : AppColors.green900)),
+            child: Text(
+              text,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: dark ? Colors.white : AppColors.green900),
+            ),
           ),
         ],
       ),
@@ -141,7 +144,13 @@ class CircleGo extends StatelessWidget {
   final Color iconColor;
   final IconData icon;
   final double size;
-  const CircleGo({super.key, this.color = AppColors.lime, this.iconColor = AppColors.green900, this.icon = Icons.arrow_forward_rounded, this.size = 40});
+  const CircleGo({
+    super.key,
+    this.color = AppColors.lime,
+    this.iconColor = AppColors.green900,
+    this.icon = Icons.arrow_forward_rounded,
+    this.size = 40,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -186,12 +195,19 @@ class HeroCard extends StatelessWidget {
             children: [
               if (icon != null) Icon(icon, color: fg.withValues(alpha: 0.8), size: 22),
               if (icon != null) const SizedBox(height: 8),
-              Text(title,
-                  style: TextStyle(color: fg, fontSize: 20, height: 1.15, fontWeight: FontWeight.w700, letterSpacing: -0.4)),
+              Text(
+                title,
+                style: TextStyle(color: fg, fontSize: 20, height: 1.15, fontWeight: FontWeight.w700, letterSpacing: -0.4),
+              ),
               const SizedBox(height: 18),
               Row(
                 children: [
-                  Expanded(child: Align(alignment: Alignment.centerLeft, child: PillTag(tag, dark: dark))),
+                  Expanded(
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: PillTag(tag, dark: dark),
+                    ),
+                  ),
                   const SizedBox(width: 6),
                   CircleGo(
                     size: 34,
@@ -222,35 +238,38 @@ class ActionTile extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Material(
-        color: mint ? AppColors.lime : Colors.white,
+        color: Colors.white,
         borderRadius: BorderRadius.circular(24),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(24),
-          onTap: onTap,
-          child: Container(
-            padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(24),
-              border: mint ? null : Border.all(color: AppColors.border),
-            ),
-            child: Row(
-              children: [
-                if (leading != null) ...[leading!, const SizedBox(width: 12)],
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(title, style: const TextStyle(fontSize: 16.5, fontWeight: FontWeight.w700, letterSpacing: -0.2)),
-                      if (tags.isNotEmpty) ...[
-                        const SizedBox(height: 10),
-                        Wrap(spacing: 6, runSpacing: 6, children: [for (final t in tags) PillTag(t)]),
+        clipBehavior: Clip.antiAlias,
+        child: Ink(
+          decoration: BoxDecoration(
+            gradient: mint ? AppColors.limeGradient : null,
+            borderRadius: BorderRadius.circular(24),
+            border: mint ? null : Border.all(color: AppColors.border),
+          ),
+          child: InkWell(
+            onTap: onTap,
+            child: Container(
+              padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
+              child: Row(
+                children: [
+                  if (leading != null) ...[leading!, const SizedBox(width: 12)],
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(title, style: const TextStyle(fontSize: 16.5, fontWeight: FontWeight.w700, letterSpacing: -0.2)),
+                        if (tags.isNotEmpty) ...[
+                          const SizedBox(height: 10),
+                          Wrap(spacing: 6, runSpacing: 6, children: [for (final t in tags) PillTag(t)]),
+                        ],
                       ],
-                    ],
+                    ),
                   ),
-                ),
-                const SizedBox(width: 10),
-                CircleGo(color: mint ? Colors.white : AppColors.lime, size: 44),
-              ],
+                  const SizedBox(width: 10),
+                  CircleGo(color: mint ? Colors.white : AppColors.lime, size: 44),
+                ],
+              ),
             ),
           ),
         ),
@@ -283,7 +302,10 @@ class SectionHeader extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
                 child: Row(
                   children: [
-                    Text(action!, style: const TextStyle(color: AppColors.muted, fontSize: 13, fontWeight: FontWeight.w600)),
+                    Text(
+                      action!,
+                      style: const TextStyle(color: AppColors.muted, fontSize: 13, fontWeight: FontWeight.w600),
+                    ),
                     const SizedBox(width: 6),
                     Container(
                       width: 24,
@@ -317,10 +339,7 @@ class SettingsGroup extends StatelessWidget {
       ),
       child: Column(
         children: [
-          for (int i = 0; i < rows.length; i++) ...[
-            if (i > 0) const Divider(indent: 56, endIndent: 16),
-            rows[i],
-          ],
+          for (int i = 0; i < rows.length; i++) ...[if (i > 0) const Divider(indent: 56, endIndent: 16), rows[i]],
         ],
       ),
     );
@@ -347,7 +366,12 @@ class SettingsRow extends StatelessWidget {
           children: [
             Icon(icon, size: 22, color: c),
             const SizedBox(width: 16),
-            Expanded(child: Text(title, style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w600, color: c))),
+            Expanded(
+              child: Text(
+                title,
+                style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w600, color: c),
+              ),
+            ),
             if (value != null)
               Padding(
                 padding: const EdgeInsets.only(right: 6),
@@ -382,7 +406,10 @@ class QuoteCard extends StatelessWidget {
           ),
           const SizedBox(width: 14),
           Expanded(
-            child: Text(text, style: const TextStyle(color: Colors.white, fontSize: 14.5, height: 1.35, fontWeight: FontWeight.w500)),
+            child: Text(
+              text,
+              style: const TextStyle(color: Colors.white, fontSize: 14.5, height: 1.35, fontWeight: FontWeight.w500),
+            ),
           ),
         ],
       ),
@@ -409,8 +436,17 @@ class NoticeBanner extends StatelessWidget {
         children: [
           Icon(Icons.info_outline_rounded, color: color, size: 20),
           const SizedBox(width: 10),
-          Expanded(child: Text(text, style: TextStyle(color: color, fontWeight: FontWeight.w600))),
-          if (action != null) TextButton(onPressed: onAction, child: Text(action!, style: TextStyle(color: color))),
+          Expanded(
+            child: Text(
+              text,
+              style: TextStyle(color: color, fontWeight: FontWeight.w600),
+            ),
+          ),
+          if (action != null)
+            TextButton(
+              onPressed: onAction,
+              child: Text(action!, style: TextStyle(color: color)),
+            ),
         ],
       ),
     );
@@ -425,8 +461,10 @@ AppBar kbHomeBar({required String title, String? greetName}) {
         : FittedBox(
             fit: BoxFit.scaleDown,
             alignment: Alignment.centerLeft,
-            child: Text('Hello, $greetName \u{1F44B}',
-                style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800, letterSpacing: -0.6)),
+            child: Text(
+              'Hello, $greetName \u{1F44B}',
+              style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800, letterSpacing: -0.6),
+            ),
           ),
     actions: const [NotificationBell(), SizedBox(width: 14)],
   );

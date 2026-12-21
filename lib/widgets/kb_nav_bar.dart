@@ -78,7 +78,7 @@ class KbNavBar extends StatelessWidget {
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [const Color(0xFF34393A).withValues(alpha: 0.94), const Color(0xFF222625).withValues(alpha: 0.96)],
+                colors: [const Color(0xFF2A3D31).withValues(alpha: 0.95), const Color(0xFF10231A).withValues(alpha: 0.97)],
               ),
               border: Border.all(color: Colors.white.withValues(alpha: 0.10)),
             ),
@@ -112,7 +112,7 @@ class KbNavBar extends StatelessWidget {
           curve: Curves.easeOutCubic,
           height: h,
           decoration: BoxDecoration(
-            color: selected ? const Color(0xFF0E100F) : Colors.transparent,
+            color: selected ? const Color(0xFF071209) : Colors.transparent,
             borderRadius: BorderRadius.circular(h),
             border: selected ? Border.all(color: Colors.white.withValues(alpha: 0.06)) : null,
           ),
@@ -182,7 +182,7 @@ class _ActionRing extends StatelessWidget {
                 endAngle: 6.2832,
                 colors: [
                   AppColors.lime,
-                  Color(0xFF36D1C4),
+                  AppColors.limeDark,
                   AppColors.green600,
                   AppColors.green700,
                   AppColors.accent,
@@ -195,7 +195,7 @@ class _ActionRing extends StatelessWidget {
             child: Container(
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: selected ? AppColors.ink : const Color(0xFF2A302D),
+                color: selected ? AppColors.ink : const Color(0xFF22342A),
                 border: Border.all(color: Colors.black.withValues(alpha: 0.35), width: 1),
               ),
               alignment: Alignment.center,

@@ -4,13 +4,13 @@ import 'package:flutter/cupertino.dart' show CupertinoPageTransitionsBuilder;
 // Kabadiya colours: green, white and black.
 // (The names stay the same as before, so every screen picks up the new look.)
 class AppColors {
-  static const Color green900 = Color(0xFF121614); // ink: titles and dark cards
-  static const Color green700 = Color(0xFF14945A); // main green
-  static const Color green600 = Color(0xFF1FB36E);
-  static const Color green100 = Color(0xFFDDF6E9);
-  static const Color green50 = Color(0xFFF0FAF4);
-  static const Color lime = Color(0xFF8AF0C6); // mint highlight
-  static const Color limeDark = Color(0xFF2CC488);
+  static const Color green900 = Color(0xFF10231A); // ink: titles and dark cards (website dark green-black)
+  static const Color green700 = Color(0xFF2F6B1F); // main green (website)
+  static const Color green600 = Color(0xFF4E9A2A);
+  static const Color green100 = Color(0xFFE6F6C4);
+  static const Color green50 = Color(0xFFF4FBE3);
+  static const Color lime = Color(0xFFC9F36B); // lime highlight (website)
+  static const Color limeDark = Color(0xFF7CC52B);
   static const Color accent = Color(0xFFF2B544);
   static const Color accent600 = Color(0xFFC27C0E);
   static const Color red = Color(0xFFC62E2E);
@@ -20,13 +20,20 @@ class AppColors {
   static const Color yellow100 = Color(0xFFFFF3D6);
   static const Color yellow700 = Color(0xFF8A5A00);
   static const Color muted = Color(0xFF6B7470);
-  static const Color border = Color(0xFFE5EAE7);
-  static const Color background = Color(0xFFF4F6F5);
+  static const Color border = Color(0xFFE3E8DC);
+  static const Color background = Color(0xFFF5F7F1);
 
   // dark surfaces (tutorial, nav bar, black cards)
-  static const Color ink = Color(0xFF161A18);
-  static const Color ink2 = Color(0xFF262B28);
-  static const Color ink3 = Color(0xFF3A403C);
+  static const Color ink = Color(0xFF10231A);
+  static const Color ink2 = Color(0xFF213329);
+  static const Color ink3 = Color(0xFF33473C);
+
+  // lime gradient of the website hero (light top, deeper green bottom)
+  static const LinearGradient limeGradient = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xFFD4F77C), Color(0xFF8ED33A)],
+  );
 }
 
 // Round dark back button (top left of every inner screen).
@@ -44,7 +51,7 @@ class _RoundBackIcon extends StatelessWidget {
         gradient: const LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color(0xFF2E3330), Color(0xFF1A1D1B)],
+          colors: [Color(0xFF26392E), Color(0xFF10231A)],
         ),
         border: Border.all(color: Colors.white.withValues(alpha: 0.10)),
         boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.18), blurRadius: 10, offset: const Offset(0, 4))],

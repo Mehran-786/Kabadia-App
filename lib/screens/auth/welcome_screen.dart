@@ -29,9 +29,9 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
   final PageController _controller = PageController();
   int _page = 0;
 
-  static const _mint = Color(0xFFD9FBEA);
-  static const _green = Color(0xFFBDF2D6);
-  static const _lime = Color(0xFFE6F7C9);
+  static const _mint = Color(0xFFE9F9C8);
+  static const _green = Color(0xFFD6F49E);
+  static const _lime = Color(0xFFF1FBDD);
 
   List<_Slide> get _slides {
     if (widget.role == 'collector') {

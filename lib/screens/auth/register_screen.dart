@@ -3,6 +3,7 @@ import '../../services/auth_service.dart';
 import '../../services/supabase_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/kb_widgets.dart';
+import '../../widgets/math_captcha.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -13,6 +14,7 @@ class RegisterScreen extends StatefulWidget {
 
 class _RegisterScreenState extends State<RegisterScreen> {
   final _formKey = GlobalKey<FormState>();
+  final _captchaKey = GlobalKey<MathCaptchaState>();
   final _nameController = TextEditingController();
   final _phoneController = TextEditingController();
   final _emailController = TextEditingController();
@@ -51,6 +53,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       if (mounted) Navigator.pop(context); // AuthGate shows the home screen
       return;
     } catch (e) {
+      _captchaKey.currentState?.refresh(); // a new sum for the next try
       if (mounted) {
         final text = errorText(e);
         final created = text.startsWith('Account created');
@@ -163,6 +166,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   decoration: const InputDecoration(labelText: 'Confirm password'),
                   validator: (v) => v != _passwordController.text ? 'Passwords do not match' : null,
                 ),
+                const SizedBox(height: 16),
+                MathCaptcha(key: _captchaKey),
                 const SizedBox(height: 20),
                 BusyButton(text: 'Register', busy: _busy, onPressed: _register),
               ],

@@ -21,7 +21,7 @@ class ChatScreen extends StatefulWidget {
 class _ChatScreenState extends State<ChatScreen> {
   final _textController = TextEditingController();
   final _scrollController = ScrollController();
-  List<ChatMessage> _messages = [];
+  List<ChatMessage> _messages = []; // newest first (index 0 = the bottom of the chat)
   bool _loading = true;
   bool _sending = false;
   String? _error;
@@ -48,13 +48,16 @@ class _ChatScreenState extends State<ChatScreen> {
       final list = await ChatService.messages(widget.listingId);
       if (widget.canSend) await ChatService.markRead(widget.listingId);
       if (!mounted) return;
-      final grew = list.length != _messages.length;
+      // a new message is one whose id we have not shown yet
+      final newest = list.isEmpty ? null : list.first.id;
+      final hadNewest = _messages.isEmpty ? null : _messages.first.id;
+      final arrived = newest != null && newest != hadNewest;
       setState(() {
         _messages = list;
         _loading = false;
         _error = null;
       });
-      if (grew) _scrollToEnd();
+      if (arrived) _scrollToLatest();
     } catch (e) {
       if (!mounted) return;
       if (!silent) {
@@ -66,10 +69,11 @@ class _ChatScreenState extends State<ChatScreen> {
     }
   }
 
-  void _scrollToEnd() {
+  // The list is reversed (it starts at the bottom), so the latest message is at offset 0.
+  void _scrollToLatest() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (_scrollController.hasClients) {
-        _scrollController.jumpTo(_scrollController.position.maxScrollExtent);
+      if (_scrollController.hasClients && _scrollController.offset > 0) {
+        _scrollController.animateTo(0, duration: const Duration(milliseconds: 300), curve: Curves.easeOut);
       }
     });
   }
@@ -88,6 +92,36 @@ class _ChatScreenState extends State<ChatScreen> {
     if (mounted) setState(() => _sending = false);
   }
 
+  bool _sameDay(DateTime? a, DateTime? b) {
+    if (a == null || b == null) return true;
+    final x = a.toLocal(), y = b.toLocal();
+    return x.year == y.year && x.month == y.month && x.day == y.day;
+  }
+
+  String _time(DateTime? d) {
+    if (d == null) return '';
+    final t = d.toLocal();
+    final h = t.hour % 12 == 0 ? 12 : t.hour % 12;
+    return '$h:${t.minute.toString().padLeft(2, '0')} ${t.hour < 12 ? 'AM' : 'PM'}';
+  }
+
+  Widget _dayLabel(DateTime? d) {
+    final now = DateTime.now();
+    String text = formatDate(d).split(',').first;
+    if (d != null && _sameDay(d, now)) text = 'Today';
+    if (d != null && _sameDay(d, now.subtract(const Duration(days: 1)))) text = 'Yesterday';
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 10),
+      child: Center(
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20), border: Border.all(color: AppColors.border)),
+          child: Text(text, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.muted)),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -101,37 +135,50 @@ class _ChatScreenState extends State<ChatScreen> {
                     ? ErrorView(message: _error!, onRetry: _load)
                     : _messages.isEmpty
                         ? const EmptyView(icon: Icons.chat_bubble_outline, text: 'No messages yet. Say hello!')
+                        // WhatsApp style: reverse: true keeps the newest message at the bottom
+                        // and opens the chat at the bottom; older messages are above it.
                         : ListView.builder(
                             controller: _scrollController,
+                            reverse: true,
                             padding: const EdgeInsets.all(12),
                             itemCount: _messages.length,
                             itemBuilder: (context, i) {
                               final m = _messages[i];
                               final mine = m.senderId == myId;
-                              return Align(
+                              // day label above the first message of each day
+                              final older = i + 1 < _messages.length ? _messages[i + 1] : null;
+                              final newDay = older == null || !_sameDay(older.createdAt, m.createdAt);
+                              final bubble = Align(
                                 alignment: mine ? Alignment.centerRight : Alignment.centerLeft,
                                 child: Container(
                                   margin: const EdgeInsets.symmetric(vertical: 4),
                                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                                   constraints: BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.75),
                                   decoration: BoxDecoration(
-                                    color: mine ? AppColors.green700 : Colors.white,
-                                    borderRadius: BorderRadius.circular(16),
+                                    color: mine ? AppColors.lime : Colors.white,
+                                    borderRadius: BorderRadius.only(
+                                      topLeft: const Radius.circular(18),
+                                      topRight: const Radius.circular(18),
+                                      bottomLeft: Radius.circular(mine ? 18 : 4),
+                                      bottomRight: Radius.circular(mine ? 4 : 18),
+                                    ),
                                     border: mine ? null : Border.all(color: AppColors.border),
                                   ),
                                   child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.end,
                                     children: [
-                                      Text(m.body, style: TextStyle(color: mine ? Colors.white : AppColors.green900, fontSize: 15)),
+                                      Text(m.body, style: const TextStyle(color: AppColors.green900, fontSize: 15)),
                                       const SizedBox(height: 2),
                                       Text(
-                                        formatDate(m.createdAt) + (mine && m.readAt != null ? '  ✓✓' : ''),
-                                        style: TextStyle(fontSize: 10, color: mine ? Colors.white70 : AppColors.muted),
+                                        _time(m.createdAt) + (mine && m.readAt != null ? '  ✓✓' : ''),
+                                        style: TextStyle(fontSize: 10.5, color: mine ? AppColors.green700 : AppColors.muted),
                                       ),
                                     ],
                                   ),
                                 ),
                               );
+                              if (!newDay) return bubble;
+                              return Column(children: [_dayLabel(m.createdAt), bubble]);
                             },
                           ),
           ),
