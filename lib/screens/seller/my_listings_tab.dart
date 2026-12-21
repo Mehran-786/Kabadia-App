@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../models/listing.dart';
 import '../../services/listing_service.dart';
-import '../../theme/app_theme.dart';
+import '../../widgets/kb_ui.dart';
 import '../../widgets/listing_card.dart';
 import '../../widgets/state_views.dart';
 import '../common/listing_detail_screen.dart';
@@ -54,14 +54,7 @@ class _MyListingsTabState extends State<MyListingsTab> {
       length: 3,
       child: Column(
         children: [
-          Container(
-            color: Colors.white,
-            child: const TabBar(
-              labelColor: AppColors.green700,
-              indicatorColor: AppColors.green700,
-              tabs: [Tab(text: 'Active'), Tab(text: 'Completed'), Tab(text: 'Closed')],
-            ),
-          ),
+          const KbTabBar(tabs: [Tab(text: 'Active'), Tab(text: 'Completed'), Tab(text: 'Closed')]),
           Expanded(
             child: FutureView<List<Listing>>(
               future: _future,
@@ -69,7 +62,7 @@ class _MyListingsTabState extends State<MyListingsTab> {
               builder: (context, all) => TabBarView(
                 children: [
                   _list(all, (l) => !['completed', 'cancelled', 'expired'].contains(l.status),
-                      'No active listings.\nTap "New" to list your scrap.'),
+                      'No active listings.\nTap the round "Sell" button to list your scrap.'),
                   _list(all, (l) => l.status == 'completed', 'No completed sales yet.'),
                   _list(all, (l) => l.status == 'cancelled' || l.status == 'expired', 'No cancelled or expired listings.'),
                 ],

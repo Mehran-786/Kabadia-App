@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import '../../models/listing.dart';
 import '../../services/listing_service.dart';
-import '../../theme/app_theme.dart';
 import '../../utils/format.dart';
+import '../../widgets/kb_ui.dart';
 import '../../widgets/listing_card.dart';
 import '../../widgets/state_views.dart';
 import '../common/listing_detail_screen.dart';
@@ -46,14 +46,10 @@ class _BrowseTabState extends State<BrowseTab> {
       length: 2,
       child: Column(
         children: [
-          Container(
-            color: Colors.white,
-            child: const TabBar(
-              labelColor: AppColors.green700,
-              indicatorColor: AppColors.green700,
-              tabs: [Tab(icon: Icon(Icons.list), text: 'List'), Tab(icon: Icon(Icons.map_outlined), text: 'Map')],
-            ),
-          ),
+          const KbTabBar(tabs: [
+            Tab(child: Row(mainAxisSize: MainAxisSize.min, children: [Icon(Icons.view_list_rounded, size: 18), SizedBox(width: 6), Text('List')])),
+            Tab(child: Row(mainAxisSize: MainAxisSize.min, children: [Icon(Icons.map_outlined, size: 18), SizedBox(width: 6), Text('Map')])),
+          ]),
           SizedBox(
             height: 52,
             child: ListView(

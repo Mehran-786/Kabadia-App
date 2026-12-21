@@ -6,6 +6,7 @@ import '../../services/schedule_service.dart';
 import '../../services/wallet_service.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/format.dart';
+import '../../widgets/kb_ui.dart';
 import '../../widgets/kb_widgets.dart';
 import '../../widgets/listing_card.dart';
 import '../../widgets/state_views.dart';
@@ -68,41 +69,49 @@ class _SellerDashboardTabState extends State<SellerDashboardTab> {
           child: ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              Text('Hello, ${widget.user.fullName.split(' ').first}!',
-                  style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: AppColors.green900)),
               if (!widget.user.isApproved)
-                Container(
-                  margin: const EdgeInsets.only(top: 10),
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(color: AppColors.yellow100, borderRadius: BorderRadius.circular(12)),
-                  child: Row(
-                    children: [
-                      const Expanded(
-                        child: Text('Your account is waiting for admin approval. You can list scrap once it is approved.',
-                            style: TextStyle(color: AppColors.yellow700)),
-                      ),
-                      TextButton(onPressed: widget.onCheckApproval, child: const Text('Check again')),
-                    ],
-                  ),
+                NoticeBanner(
+                  text: 'Your account is waiting for admin approval. You can list scrap once it is approved.',
+                  color: AppColors.yellow700,
+                  background: AppColors.yellow100,
+                  action: 'Check again',
+                  onAction: widget.onCheckApproval,
                 ),
               if (d.created > 0)
-                Container(
-                  margin: const EdgeInsets.only(top: 10),
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(color: AppColors.blue100, borderRadius: BorderRadius.circular(12)),
-                  child: Text('${d.created} listing(s) were created today from your weekly schedules.',
-                      style: const TextStyle(color: AppColors.blue)),
+                NoticeBanner(
+                  text: '${d.created} listing(s) were created today from your weekly schedules.',
+                  color: AppColors.blue,
+                  background: AppColors.blue100,
                 ),
-              const SizedBox(height: 12),
-              GridView.count(
-                crossAxisCount: 2,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                childAspectRatio: 1.45,
-                crossAxisSpacing: 8,
-                mainAxisSpacing: 0,
+              const SizedBox(height: 6),
+              IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(
+                      child: HeroCard(
+                        title: 'Sell your scrap',
+                        tag: '1 min',
+                        icon: Icons.add_a_photo_outlined,
+                        style: 'dark',
+                        onTap: () => widget.goToTab(2),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: HeroCard(
+                        title: 'My wallet',
+                        tag: money(d.balance),
+                        icon: Icons.account_balance_wallet_outlined,
+                        onTap: () => widget.goToTab(3),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SectionHeader('Your numbers'),
+              StatGrid(
                 children: [
-                  StatCard(label: 'Wallet balance', value: money(d.balance), icon: Icons.account_balance_wallet_outlined),
                   StatCard(label: 'Total earned', value: money(d.stats['total_amount'] as num), icon: Icons.payments_outlined),
                   StatCard(label: 'Kg sold', value: kg(d.stats['total_kg'] as num), icon: Icons.scale, color: AppColors.blue),
                   StatCard(
@@ -110,29 +119,10 @@ class _SellerDashboardTabState extends State<SellerDashboardTab> {
                       value: '${d.stats['open_listings']}',
                       icon: Icons.recycling,
                       color: AppColors.accent600),
+                  StatCard(label: 'Wallet balance', value: money(d.balance), icon: Icons.savings_outlined),
                 ],
               ),
-              const SizedBox(height: 8),
-              Row(
-                children: [
-                  Expanded(
-                    child: ElevatedButton.icon(
-                      onPressed: () => widget.goToTab(2),
-                      icon: const Icon(Icons.add),
-                      label: const Text('New listing'),
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      onPressed: () => widget.goToTab(3),
-                      icon: const Icon(Icons.account_balance_wallet_outlined),
-                      label: const Text('Wallet'),
-                    ),
-                  ),
-                ],
-              ),
-              const SectionTitle('Sold by material'),
+              const SectionHeader('Sold by material'),
               if ((d.stats['by_material'] as List).isEmpty)
                 const Text('Nothing sold yet.', style: TextStyle(color: AppColors.muted))
               else
@@ -158,7 +148,7 @@ class _SellerDashboardTabState extends State<SellerDashboardTab> {
                     ),
                   ),
                 ),
-              const SectionTitle('Latest listings'),
+              SectionHeader('Latest listings', action: 'See all', onAction: () => widget.goToTab(1)),
               if (d.recent.isEmpty)
                 const Text('You have not listed any scrap yet.', style: TextStyle(color: AppColors.muted))
               else

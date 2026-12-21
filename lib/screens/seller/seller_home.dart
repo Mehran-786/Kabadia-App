@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../models/app_user.dart';
 import '../../widgets/app_drawer.dart';
+import '../../widgets/kb_nav_bar.dart';
+import '../../widgets/kb_ui.dart';
 import '../common/wallet_screen.dart';
 import 'history_tab.dart';
 import 'my_listings_tab.dart';
@@ -8,7 +10,7 @@ import 'new_listing_screen.dart';
 import 'schedules_screen.dart';
 import 'seller_dashboard_tab.dart';
 
-// Home of a household / business seller: BottomNavigationBar (5 tabs) + Drawer.
+// Home of a household / business seller: floating bottom bar (4 tabs + "Sell" button) + Drawer.
 class SellerHome extends StatefulWidget {
   final AppUser user;
   final VoidCallback onProfileChanged;
@@ -19,11 +21,13 @@ class SellerHome extends StatefulWidget {
 }
 
 class _SellerHomeState extends State<SellerHome> {
+  // Page numbers: 0 home, 1 my listings, 2 new listing ("Sell" button), 3 wallet, 4 history.
   int _index = 0;
   // Changing this key rebuilds the "My listings" tab so it loads fresh data.
   int _listingsVersion = 0;
 
-  static const List<String> _titles = ['Dashboard', 'My listings', 'New listing', 'Wallet', 'Sales history'];
+  static const List<String> _titles = ['Home', 'My listings', 'New listing', 'Wallet', 'Sales history'];
+  static const List<int> _tabPages = [0, 1, 3, 4]; // which page each bar tab opens
 
   void _goTo(int i) => setState(() => _index = i);
 
@@ -44,7 +48,7 @@ class _SellerHomeState extends State<SellerHome> {
       const HistoryTab(),
     ];
     return Scaffold(
-      appBar: AppBar(title: Text(_titles[_index])),
+      appBar: kbHomeBar(title: _titles[_index], greetName: _index == 0 ? user.fullName.split(' ').first : null),
       drawer: AppDrawer(
         user: user,
         extra: [
@@ -59,15 +63,17 @@ class _SellerHomeState extends State<SellerHome> {
           if (_index != 2) pages[_index],
         ],
       ),
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _index,
-        onTap: _goTo,
+      bottomNavigationBar: KbNavBar(
+        index: _tabPages.indexOf(_index),
+        onTap: (i) => _goTo(_tabPages[i]),
+        actionLabel: 'Sell',
+        actionSelected: _index == 2,
+        onAction: () => _goTo(2),
         items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.dashboard_outlined), label: 'Home'),
-          BottomNavigationBarItem(icon: Icon(Icons.list_alt), label: 'Listings'),
-          BottomNavigationBarItem(icon: Icon(Icons.add_circle_outline), label: 'New'),
-          BottomNavigationBarItem(icon: Icon(Icons.account_balance_wallet_outlined), label: 'Wallet'),
-          BottomNavigationBarItem(icon: Icon(Icons.history), label: 'History'),
+          KbNavItem(Icons.home_outlined, Icons.home_rounded, 'Home'),
+          KbNavItem(Icons.view_agenda_outlined, Icons.view_agenda_rounded, 'My Ads'),
+          KbNavItem(Icons.account_balance_wallet_outlined, Icons.account_balance_wallet_rounded, 'Wallet'),
+          KbNavItem(Icons.history_rounded, Icons.manage_history_rounded, 'History'),
         ],
       ),
     );

@@ -3,6 +3,7 @@ import '../../models/wallet.dart';
 import '../../services/wallet_service.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/format.dart';
+import '../../widgets/kb_ui.dart';
 import '../../widgets/kb_widgets.dart';
 import '../../widgets/state_views.dart';
 
@@ -44,12 +45,7 @@ class _EarningsScreenState extends State<EarningsScreen> {
       child: Scaffold(
         appBar: AppBar(
           title: const Text('Pickups and ratings'),
-          bottom: const TabBar(
-            indicatorColor: AppColors.lime,
-            labelColor: AppColors.lime,
-            unselectedLabelColor: Colors.white70,
-            tabs: [Tab(text: 'Completed pickups'), Tab(text: 'My ratings')],
-          ),
+          bottom: const KbTabBar(tabs: [Tab(text: 'Completed pickups'), Tab(text: 'My ratings')]),
         ),
         body: FutureView<_EarningsData>(
           future: _future,

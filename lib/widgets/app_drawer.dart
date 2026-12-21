@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/app_user.dart';
+import '../screens/auth/welcome_screen.dart';
 import '../screens/common/info_screen.dart';
 import '../screens/common/notifications_screen.dart';
 import '../screens/common/profile_screen.dart';
@@ -92,6 +93,20 @@ class AppDrawer extends StatelessWidget {
                   leading: const Icon(Icons.person_outline, color: AppColors.green700),
                   title: const Text('My profile'),
                   onTap: () => _open(context, const ProfileScreen()),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.school_outlined, color: AppColors.green700),
+                  title: const Text('App tutorial'),
+                  onTap: () {
+                    Navigator.pop(context); // close the drawer
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        fullscreenDialog: true,
+                        builder: (ctx) => WelcomeScreen(role: user.role, onDone: () => Navigator.pop(ctx)),
+                      ),
+                    );
+                  },
                 ),
                 ListTile(
                   leading: const Icon(Icons.info_outline, color: AppColors.green700),

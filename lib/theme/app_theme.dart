@@ -1,94 +1,217 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart' show CupertinoPageTransitionsBuilder;
 
-// Colours copied from the website (frontend/public/css/base.css).
+// Kabadiya colours: green, white and black.
+// (The names stay the same as before, so every screen picks up the new look.)
 class AppColors {
-  static const Color green900 = Color(0xFF10231A);
-  static const Color green700 = Color(0xFF2F6B1F);
-  static const Color green600 = Color(0xFF3A7F26);
-  static const Color green100 = Color(0xFFE6F6C4);
-  static const Color green50 = Color(0xFFF4FBE3);
-  static const Color lime = Color(0xFFC9F36B);
-  static const Color limeDark = Color(0xFF7CC52B);
-  static const Color accent = Color(0xFFE8823A);
-  static const Color accent600 = Color(0xFFC8611A);
-  static const Color red = Color(0xFFB3261E);
-  static const Color red100 = Color(0xFFFDE7E5);
-  static const Color blue = Color(0xFF1D5FA8);
-  static const Color blue100 = Color(0xFFE3EEFB);
-  static const Color yellow100 = Color(0xFFFFF4D6);
+  static const Color green900 = Color(0xFF121614); // ink: titles and dark cards
+  static const Color green700 = Color(0xFF14945A); // main green
+  static const Color green600 = Color(0xFF1FB36E);
+  static const Color green100 = Color(0xFFDDF6E9);
+  static const Color green50 = Color(0xFFF0FAF4);
+  static const Color lime = Color(0xFF8AF0C6); // mint highlight
+  static const Color limeDark = Color(0xFF2CC488);
+  static const Color accent = Color(0xFFF2B544);
+  static const Color accent600 = Color(0xFFC27C0E);
+  static const Color red = Color(0xFFC62E2E);
+  static const Color red100 = Color(0xFFFDE8E6);
+  static const Color blue = Color(0xFF1C6FB8);
+  static const Color blue100 = Color(0xFFE2F0FB);
+  static const Color yellow100 = Color(0xFFFFF3D6);
   static const Color yellow700 = Color(0xFF8A5A00);
-  static const Color muted = Color(0xFF4F5F55);
-  static const Color border = Color(0xFFE2DFD1);
-  static const Color background = Color(0xFFF6F3E8);
+  static const Color muted = Color(0xFF6B7470);
+  static const Color border = Color(0xFFE5EAE7);
+  static const Color background = Color(0xFFF4F6F5);
+
+  // dark surfaces (tutorial, nav bar, black cards)
+  static const Color ink = Color(0xFF161A18);
+  static const Color ink2 = Color(0xFF262B28);
+  static const Color ink3 = Color(0xFF3A403C);
+}
+
+// Round dark back button (top left of every inner screen).
+class _RoundBackIcon extends StatelessWidget {
+  final IconData icon;
+  const _RoundBackIcon(this.icon);
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 40,
+      height: 40,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        gradient: const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xFF2E3330), Color(0xFF1A1D1B)],
+        ),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.10)),
+        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.18), blurRadius: 10, offset: const Offset(0, 4))],
+      ),
+      child: Icon(icon, color: Colors.white, size: 20),
+    );
+  }
 }
 
 ThemeData buildTheme() {
+  final base = ThemeData(useMaterial3: true);
+  final text = base.textTheme.apply(bodyColor: AppColors.green900, displayColor: AppColors.green900);
+  final pill = RoundedRectangleBorder(borderRadius: BorderRadius.circular(40));
   return ThemeData(
     useMaterial3: true,
     colorScheme: ColorScheme.fromSeed(
       seedColor: AppColors.green700,
       primary: AppColors.green700,
-      secondary: AppColors.accent,
+      secondary: AppColors.lime,
       surface: Colors.white,
     ),
     scaffoldBackgroundColor: AppColors.background,
+    textTheme: text.copyWith(
+      headlineSmall: text.headlineSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: -0.5),
+      titleLarge: text.titleLarge?.copyWith(fontWeight: FontWeight.w800, letterSpacing: -0.3),
+      titleMedium: text.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+    ),
+    // the back arrow and the menu button are round and dark everywhere
+    actionIconTheme: ActionIconThemeData(
+      backButtonIconBuilder: (_) => const _RoundBackIcon(Icons.arrow_back_ios_new_rounded),
+      closeButtonIconBuilder: (_) => const _RoundBackIcon(Icons.close_rounded),
+      drawerButtonIconBuilder: (_) => const _RoundBackIcon(Icons.menu_rounded),
+    ),
     appBarTheme: const AppBarTheme(
-      backgroundColor: AppColors.green900,
-      foregroundColor: Colors.white,
+      backgroundColor: AppColors.background,
+      surfaceTintColor: Colors.transparent,
+      foregroundColor: AppColors.green900,
       elevation: 0,
+      scrolledUnderElevation: 0,
       centerTitle: false,
-      titleTextStyle: TextStyle(fontSize: 19, fontWeight: FontWeight.w700, color: Colors.white),
+      leadingWidth: 64,
+      toolbarHeight: 64,
+      titleSpacing: 8,
+      titleTextStyle: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: AppColors.green900, letterSpacing: -0.4),
     ),
     cardTheme: CardThemeData(
       color: Colors.white,
       elevation: 0,
       margin: const EdgeInsets.symmetric(vertical: 6),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(22),
         side: const BorderSide(color: AppColors.border),
       ),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: Colors.white,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+      prefixIconColor: AppColors.muted,
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(18),
         borderSide: const BorderSide(color: AppColors.border),
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(18),
         borderSide: const BorderSide(color: AppColors.border),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: AppColors.green700, width: 2),
+        borderRadius: BorderRadius.circular(18),
+        borderSide: const BorderSide(color: AppColors.green900, width: 1.6),
       ),
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
-        backgroundColor: AppColors.green700,
+        backgroundColor: AppColors.green900,
         foregroundColor: Colors.white,
-        minimumSize: const Size(64, 48),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-        textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+        disabledBackgroundColor: AppColors.border,
+        elevation: 0,
+        minimumSize: const Size(64, 54),
+        padding: const EdgeInsets.symmetric(horizontal: 22),
+        shape: pill,
+        textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+      ),
+    ),
+    filledButtonTheme: FilledButtonThemeData(
+      style: FilledButton.styleFrom(
+        backgroundColor: AppColors.lime,
+        foregroundColor: AppColors.green900,
+        minimumSize: const Size(64, 54),
+        shape: pill,
+        textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
-        foregroundColor: AppColors.green700,
-        minimumSize: const Size(64, 46),
-        side: const BorderSide(color: AppColors.green700),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        foregroundColor: AppColors.green900,
+        backgroundColor: Colors.white,
+        minimumSize: const Size(64, 52),
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        side: const BorderSide(color: AppColors.border, width: 1.4),
+        shape: pill,
+        textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
       ),
     ),
-    bottomNavigationBarTheme: const BottomNavigationBarThemeData(
-      backgroundColor: Colors.white,
-      selectedItemColor: AppColors.green700,
-      unselectedItemColor: AppColors.muted,
-      type: BottomNavigationBarType.fixed,
-      selectedLabelStyle: TextStyle(fontWeight: FontWeight.w700, fontSize: 12),
-      unselectedLabelStyle: TextStyle(fontSize: 12),
+    textButtonTheme: TextButtonThemeData(
+      style: TextButton.styleFrom(
+        foregroundColor: AppColors.green700,
+        textStyle: const TextStyle(fontWeight: FontWeight.w700),
+      ),
     ),
+    floatingActionButtonTheme: const FloatingActionButtonThemeData(
+      backgroundColor: AppColors.green900,
+      foregroundColor: Colors.white,
+      shape: StadiumBorder(),
+    ),
+    chipTheme: ChipThemeData(
+      backgroundColor: Colors.white,
+      selectedColor: AppColors.lime,
+      side: const BorderSide(color: AppColors.border),
+      shape: const StadiumBorder(),
+      labelStyle: const TextStyle(fontWeight: FontWeight.w600, color: AppColors.green900),
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+    ),
+    tabBarTheme: TabBarThemeData(
+      labelColor: Colors.white,
+      unselectedLabelColor: AppColors.muted,
+      indicatorSize: TabBarIndicatorSize.tab,
+      dividerColor: Colors.transparent,
+      labelStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
+      indicator: BoxDecoration(color: AppColors.green900, borderRadius: BorderRadius.circular(30)),
+      overlayColor: WidgetStateProperty.all(Colors.transparent),
+      splashFactory: NoSplash.splashFactory,
+    ),
+    listTileTheme: const ListTileThemeData(
+      iconColor: AppColors.green900,
+      contentPadding: EdgeInsets.symmetric(horizontal: 16),
+    ),
+    dividerTheme: const DividerThemeData(color: AppColors.border, thickness: 1, space: 1),
+    dialogTheme: DialogThemeData(
+      backgroundColor: Colors.white,
+      surfaceTintColor: Colors.transparent,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+      titleTextStyle: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: AppColors.green900),
+    ),
+    bottomSheetTheme: const BottomSheetThemeData(
+      backgroundColor: Colors.white,
+      surfaceTintColor: Colors.transparent,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
+    ),
+    snackBarTheme: SnackBarThemeData(
+      behavior: SnackBarBehavior.floating,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+      contentTextStyle: const TextStyle(fontWeight: FontWeight.w600, color: Colors.white),
+    ),
+    drawerTheme: const DrawerThemeData(
+      backgroundColor: Colors.white,
+      surfaceTintColor: Colors.transparent,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.horizontal(right: Radius.circular(28))),
+    ),
+    checkboxTheme: CheckboxThemeData(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+      fillColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? AppColors.green900 : null),
+    ),
+    progressIndicatorTheme: const ProgressIndicatorThemeData(color: AppColors.green700),
+    pageTransitionsTheme: const PageTransitionsTheme(builders: {
+      TargetPlatform.android: CupertinoPageTransitionsBuilder(),
+      TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+    }),
   );
 }

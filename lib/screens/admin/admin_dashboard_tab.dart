@@ -3,6 +3,7 @@ import '../../services/admin_service.dart';
 import '../../services/listing_service.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/format.dart';
+import '../../widgets/kb_ui.dart';
 import '../../widgets/kb_widgets.dart';
 import '../../widgets/state_views.dart';
 import 'wallet_requests_screen.dart';
@@ -47,14 +48,44 @@ class _AdminDashboardTabState extends State<AdminDashboardTab> {
           child: ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              GridView.count(
-                crossAxisCount: 2,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                childAspectRatio: 1.45,
-                crossAxisSpacing: 8,
+              IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(
+                      child: HeroCard(
+                        title: 'Approve users',
+                        tag: '${s['pending_verifications']} waiting',
+                        icon: Icons.verified_user_outlined,
+                        style: 'dark',
+                        onTap: () => widget.goToTab(1),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: HeroCard(
+                        title: 'Open disputes',
+                        tag: '${s['open_disputes']} open',
+                        icon: Icons.report_problem_outlined,
+                        onTap: () => widget.goToTab(3),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 4),
+              ActionTile(
+                title: 'Top-ups and withdrawals',
+                tags: ['${s['pending_wallet']} pending', 'Wallet'],
+                onTap: () async {
+                  await Navigator.push(context, MaterialPageRoute(builder: (_) => const WalletRequestsScreen()));
+                  _reload();
+                },
+              ),
+              const SectionHeader('Platform today'),
+              StatGrid(
                 children: [
-                  StatCard(label: 'Completed sales', value: '${s['completed_count']}', icon: Icons.check_circle_outline),
+                  StatCard(label: 'Completed sales', value: '${s['completed_count']}', icon: Icons.check_circle_outline, dark: true),
                   StatCard(label: 'Sales value', value: money(s['completed_value'] as num), icon: Icons.payments_outlined),
                   StatCard(
                       label: 'Waiting for approval',
@@ -68,27 +99,6 @@ class _AdminDashboardTabState extends State<AdminDashboardTab> {
                       icon: Icons.account_balance_wallet_outlined,
                       color: AppColors.accent600),
                 ],
-              ),
-              const SizedBox(height: 8),
-              Row(
-                children: [
-                  Expanded(
-                    child: ElevatedButton(onPressed: () => widget.goToTab(1), child: const Text('Approve users')),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: OutlinedButton(onPressed: () => widget.goToTab(3), child: const Text('Disputes')),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              OutlinedButton.icon(
-                onPressed: () async {
-                  await Navigator.push(context, MaterialPageRoute(builder: (_) => const WalletRequestsScreen()));
-                  _reload();
-                },
-                icon: const Icon(Icons.account_balance_wallet_outlined),
-                label: const Text('Top-ups and withdrawals'),
               ),
               const SectionTitle('Users'),
               Card(
@@ -119,7 +129,7 @@ class _AdminDashboardTabState extends State<AdminDashboardTab> {
                           runSpacing: 8,
                           children: [
                             for (final e in statuses.entries)
-                              Chip(label: Text('${statusName(e.key)}: ${e.value}'), backgroundColor: AppColors.green50),
+                              PillTag('${statusName(e.key)}: ${e.value}'),
                           ],
                         ),
                 ),

@@ -26,4 +26,15 @@ class PrefsService {
     final p = await SharedPreferences.getInstance();
     await p.setBool('seen_welcome', true);
   }
+
+  // The role tutorial is shown once per account (after the first sign-in on this phone).
+  static Future<bool> seenTutorial(String userId) async {
+    final p = await SharedPreferences.getInstance();
+    return p.getBool('seen_tutorial_$userId') ?? false;
+  }
+
+  static Future<void> setSeenTutorial(String userId) async {
+    final p = await SharedPreferences.getInstance();
+    await p.setBool('seen_tutorial_$userId', true);
+  }
 }

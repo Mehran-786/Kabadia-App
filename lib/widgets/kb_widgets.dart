@@ -9,7 +9,7 @@ void showSnack(BuildContext context, String message, {bool error = false}) {
   ScaffoldMessenger.of(context).showSnackBar(
     SnackBar(
       content: Text(message),
-      backgroundColor: error ? AppColors.red : AppColors.green700,
+      backgroundColor: error ? AppColors.red : AppColors.ink,
       behavior: SnackBarBehavior.floating,
     ),
   );
@@ -89,7 +89,7 @@ class MaterialAvatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(size * 0.3),
       child: Image.asset(
         'assets/images/mat-$material.webp',
         width: size,
@@ -115,8 +115,8 @@ class SectionTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(top: 16, bottom: 6),
-      child: Text(text, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: AppColors.green900)),
+      padding: const EdgeInsets.only(top: 20, bottom: 8),
+      child: Text(text, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, letterSpacing: -0.3, color: AppColors.green900)),
     );
   }
 }
@@ -146,24 +146,66 @@ class StatCard extends StatelessWidget {
   final String value;
   final IconData icon;
   final Color color;
-  const StatCard({super.key, required this.label, required this.value, required this.icon, this.color = AppColors.green700});
+  final bool dark; // black card (the first number on a dashboard)
+  const StatCard({super.key, required this.label, required this.value, required this.icon, this.color = AppColors.green700, this.dark = false});
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(14),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Icon(icon, color: color),
-            const SizedBox(height: 8),
-            Text(value, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: AppColors.green900)),
-            Text(label, style: const TextStyle(color: AppColors.muted, fontSize: 13)),
-          ],
-        ),
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: dark ? AppColors.ink : Colors.white,
+        borderRadius: BorderRadius.circular(24),
+        border: dark ? null : Border.all(color: AppColors.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 38,
+            height: 38,
+            decoration: BoxDecoration(color: dark ? AppColors.lime : color.withValues(alpha: 0.12), shape: BoxShape.circle),
+            child: Icon(icon, size: 20, color: dark ? AppColors.green900 : color),
+          ),
+          const SizedBox(height: 14),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Text(value,
+                style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, letterSpacing: -0.5, color: dark ? Colors.white : AppColors.green900)),
+          ),
+          const SizedBox(height: 2),
+          Text(label, style: TextStyle(color: dark ? Colors.white70 : AppColors.muted, fontSize: 13, fontWeight: FontWeight.w500)),
+        ],
       ),
     );
+  }
+}
+
+// Puts cards in rows of two (three on wide screens). Each row is as tall as its tallest card,
+// so nothing is cut off on small phones or with big system fonts.
+class StatGrid extends StatelessWidget {
+  final List<Widget> children;
+  const StatGrid({super.key, required this.children});
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(builder: (context, box) {
+      final perRow = box.maxWidth >= 620 ? 3 : 2;
+      final rows = <Widget>[];
+      for (int i = 0; i < children.length; i += perRow) {
+        final cells = <Widget>[];
+        for (int j = 0; j < perRow; j++) {
+          if (j > 0) cells.add(const SizedBox(width: 10));
+          cells.add(Expanded(child: i + j < children.length ? children[i + j] : const SizedBox()));
+        }
+        rows.add(Padding(
+          padding: const EdgeInsets.only(bottom: 10),
+          child: IntrinsicHeight(child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: cells)),
+        ));
+      }
+      return Column(children: rows);
+    });
   }
 }
 

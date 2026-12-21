@@ -4,6 +4,7 @@ import '../../services/admin_service.dart';
 import '../../services/supabase_service.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/format.dart';
+import '../../widgets/kb_ui.dart';
 import '../../widgets/dialogs.dart';
 import '../../widgets/kb_widgets.dart';
 import '../../widgets/state_views.dart';
@@ -115,15 +116,7 @@ class _AdminUsersTabState extends State<AdminUsersTab> {
       length: 4,
       child: Column(
         children: [
-          Container(
-            color: Colors.white,
-            child: const TabBar(
-              isScrollable: true,
-              labelColor: AppColors.green700,
-              indicatorColor: AppColors.green700,
-              tabs: [Tab(text: 'Pending'), Tab(text: 'Approved'), Tab(text: 'Rejected'), Tab(text: 'All')],
-            ),
-          ),
+          const KbTabBar(isScrollable: true, tabs: [Tab(text: 'Pending'), Tab(text: 'Approved'), Tab(text: 'Rejected'), Tab(text: 'All')]),
           Expanded(
             child: FutureView<List<AppUser>>(
               future: _future,

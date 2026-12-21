@@ -18,26 +18,26 @@ class ListingCard extends StatelessWidget {
     final first = listing.items.isNotEmpty ? listing.items.first.material : 'paper';
     return Card(
       child: InkWell(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(22),
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(12),
+          padding: const EdgeInsets.all(14),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (listing.photos.isNotEmpty)
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(18),
                   child: Image.network(
                     PhotoService.urlOf(listing.photos.first.path),
-                    width: 64,
-                    height: 64,
+                    width: 72,
+                    height: 72,
                     fit: BoxFit.cover,
-                    errorBuilder: (c, e, s) => MaterialAvatar(first, size: 64),
+                    errorBuilder: (c, e, s) => MaterialAvatar(first, size: 72),
                   ),
                 )
               else
-                MaterialAvatar(first, size: 64),
+                MaterialAvatar(first, size: 72),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -50,7 +50,7 @@ class ListingCard extends StatelessWidget {
                             listing.materialsText,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
+                            style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16.5, letterSpacing: -0.2),
                           ),
                         ),
                         StatusChip(listing.status),

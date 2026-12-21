@@ -110,27 +110,28 @@ class _WalletScreenState extends State<WalletScreen> {
             children: [
               Container(
                 padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(color: AppColors.green900, borderRadius: BorderRadius.circular(22)),
+                decoration: BoxDecoration(color: AppColors.ink, borderRadius: BorderRadius.circular(28)),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Text('Wallet balance', style: TextStyle(color: Colors.white70)),
                     const SizedBox(height: 4),
                     Text(money(data.balance),
-                        style: const TextStyle(color: AppColors.lime, fontSize: 32, fontWeight: FontWeight.w900)),
+                        style: const TextStyle(color: AppColors.lime, fontSize: 34, fontWeight: FontWeight.w800, letterSpacing: -1)),
                     const SizedBox(height: 12),
                     Wrap(
                       spacing: 8,
                       children: [
                         if (!widget.isSeller)
-                          ElevatedButton.icon(
-                            style: ElevatedButton.styleFrom(minimumSize: const Size(0, 44)),
+                          FilledButton.icon(
+                            style: FilledButton.styleFrom(minimumSize: const Size(0, 46)),
                             onPressed: _topUp,
                             icon: const Icon(Icons.add),
                             label: const Text('Top up'),
                           ),
-                        OutlinedButton.icon(
-                          style: OutlinedButton.styleFrom(foregroundColor: Colors.white, side: const BorderSide(color: Colors.white54)),
+                        ElevatedButton.icon(
+                          style: ElevatedButton.styleFrom(
+                              backgroundColor: Colors.white, foregroundColor: AppColors.green900, minimumSize: const Size(0, 46)),
                           onPressed: () => _withdraw(data.balance),
                           icon: const Icon(Icons.arrow_downward),
                           label: const Text('Withdraw'),

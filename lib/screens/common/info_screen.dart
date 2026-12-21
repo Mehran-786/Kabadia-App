@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../theme/app_theme.dart';
+import '../../widgets/kb_ui.dart';
 
 // Change this to your own support address.
 const String supportEmail = 'support@kabadiya.example';
@@ -28,12 +29,7 @@ class InfoScreen extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
           title: const Text('Kabadiya'),
-          bottom: const TabBar(
-            indicatorColor: AppColors.lime,
-            labelColor: AppColors.lime,
-            unselectedLabelColor: Colors.white70,
-            tabs: [Tab(text: 'About'), Tab(text: 'How it works'), Tab(text: 'Contact')],
-          ),
+          bottom: const KbTabBar(tabs: [Tab(text: 'About'), Tab(text: 'How it works'), Tab(text: 'Contact')]),
         ),
         body: TabBarView(
           children: [

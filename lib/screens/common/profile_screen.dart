@@ -3,6 +3,8 @@ import '../../models/app_user.dart';
 import '../../services/auth_service.dart';
 import '../../services/supabase_service.dart';
 import '../../utils/format.dart';
+import '../../theme/app_theme.dart';
+import '../../widgets/kb_ui.dart';
 import '../../widgets/kb_widgets.dart';
 import '../../widgets/state_views.dart';
 
@@ -94,6 +96,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
     }
   }
 
+  String _initials(String name) {
+    final parts = name.trim().split(RegExp(r'\s+')).where((p) => p.isNotEmpty).toList();
+    if (parts.isEmpty) return '?';
+    return (parts.first[0] + (parts.length > 1 ? parts.last[0] : '')).toUpperCase();
+  }
+
   @override
   Widget build(BuildContext context) {
     final user = _user;
@@ -112,21 +120,39 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            Card(
-                              child: Padding(
-                                padding: const EdgeInsets.all(14),
-                                child: Column(
-                                  children: [
-                                    InfoRow('Email', user.email),
-                                    InfoRow('Role', roleNames[user.role] ?? user.role),
-                                    Row(children: [
-                                      const SizedBox(width: 110, child: Text('Account')),
-                                      StatusChip(user.verificationStatus),
-                                    ]),
-                                  ],
+                            const SizedBox(height: 4),
+                            Center(
+                              child: Container(
+                                width: 92,
+                                height: 92,
+                                padding: const EdgeInsets.all(4),
+                                decoration: const BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  gradient: SweepGradient(colors: [AppColors.lime, AppColors.green600, AppColors.accent, AppColors.lime]),
+                                ),
+                                child: Container(
+                                  decoration: const BoxDecoration(shape: BoxShape.circle, color: AppColors.ink),
+                                  alignment: Alignment.center,
+                                  child: Text(_initials(user.fullName),
+                                      style: const TextStyle(color: Colors.white, fontSize: 30, fontWeight: FontWeight.w800)),
                                 ),
                               ),
                             ),
+                            const SizedBox(height: 12),
+                            Text(user.fullName,
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800, letterSpacing: -0.5)),
+                            const SizedBox(height: 2),
+                            Text(user.email, textAlign: TextAlign.center, style: const TextStyle(color: AppColors.muted)),
+                            const SizedBox(height: 10),
+                            Wrap(
+                              alignment: WrapAlignment.center,
+                              spacing: 8,
+                              runSpacing: 8,
+                              children: [PillTag(roleNames[user.role] ?? user.role, icon: Icons.badge_outlined), StatusChip(user.verificationStatus)],
+                            ),
+                            const SizedBox(height: 12),
+                            const QuoteCard('Every kilo you recycle saves energy and keeps our streets clean.'),
                             const SectionTitle('Edit details'),
                             TextFormField(
                               controller: _nameController,

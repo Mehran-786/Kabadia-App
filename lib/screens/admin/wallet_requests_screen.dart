@@ -3,6 +3,7 @@ import '../../models/wallet.dart';
 import '../../services/admin_service.dart';
 import '../../services/supabase_service.dart';
 import '../../theme/app_theme.dart';
+import '../../widgets/kb_ui.dart';
 import '../../widgets/dialogs.dart';
 import '../../widgets/kb_widgets.dart';
 import '../../widgets/state_views.dart';
@@ -130,12 +131,7 @@ class _WalletRequestsScreenState extends State<WalletRequestsScreen> {
       child: Scaffold(
         appBar: AppBar(
           title: const Text('Wallet requests'),
-          bottom: const TabBar(
-            isScrollable: true,
-            labelColor: Colors.white,
-            indicatorColor: AppColors.lime,
-            tabs: [Tab(text: 'Pending'), Tab(text: 'Approved'), Tab(text: 'Rejected'), Tab(text: 'Withdrawals')],
-          ),
+          bottom: const KbTabBar(isScrollable: true, tabs: [Tab(text: 'Pending'), Tab(text: 'Approved'), Tab(text: 'Rejected'), Tab(text: 'Withdrawals')]),
         ),
         body: FutureView<_RequestsData>(
           future: _future,

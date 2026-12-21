@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kabadiaapp/screens/auth/login_screen.dart';
 import 'package:kabadiaapp/screens/auth/register_screen.dart';
+import 'package:kabadiaapp/screens/auth/welcome_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -29,5 +30,20 @@ void main() {
     await tester.pump();
     expect(find.text('Enter the business name'), findsOneWidget);
     expect(find.text('Password must be at least 8 characters'), findsOneWidget);
+  });
+
+  testWidgets('Tutorial has three slides and finishes with Get started', (tester) async {
+    var done = false;
+    await tester.pumpWidget(MaterialApp(home: WelcomeScreen(role: 'collector', onDone: () => done = true)));
+    expect(find.text('Browse'), findsOneWidget); // step chips
+    expect(find.text('Top up'), findsOneWidget);
+    expect(find.text('Pickup'), findsOneWidget);
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(find.text('Get started'), findsOneWidget);
+    await tester.tap(find.text('Get started'));
+    expect(done, isTrue);
   });
 }

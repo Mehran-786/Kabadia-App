@@ -5,6 +5,7 @@ import 'config/app_config.dart';
 import 'models/app_user.dart';
 import 'screens/admin/admin_home.dart';
 import 'screens/auth/login_screen.dart';
+import 'screens/auth/splash_screen.dart';
 import 'screens/auth/welcome_screen.dart';
 import 'screens/collector/collector_home.dart';
 import 'screens/seller/seller_home.dart';
@@ -31,6 +32,14 @@ class KabadiyaApp extends StatelessWidget {
       title: 'Kabadiya',
       debugShowCheckedModeBanner: false,
       theme: buildTheme(),
+      // Big phones often use a large system font. Keep it readable but stop it from breaking the layout.
+      builder: (context, child) {
+        final media = MediaQuery.of(context);
+        return MediaQuery(
+          data: media.copyWith(textScaler: media.textScaler.clamp(minScaleFactor: 0.9, maxScaleFactor: 1.15)),
+          child: child!,
+        );
+      },
       home: const AuthGate(),
     );
   }
@@ -48,12 +57,18 @@ class _AuthGateState extends State<AuthGate> {
   StreamSubscription<AuthState>? _subscription;
   bool _loading = true;
   bool _seenWelcome = true;
+  bool _splashDone = false; // the logo stays at least 1.5 seconds
+  bool _seenTutorial = true; // role tutorial after the first sign-in
+  bool _firstLoadDone = false; // the splash covers only the very first load
   String? _error;
   AppUser? _user;
 
   @override
   void initState() {
     super.initState();
+    Timer(const Duration(milliseconds: 1500), () {
+      if (mounted) setState(() => _splashDone = true);
+    });
     _start();
     RealtimeService.changes.addListener(_onDataChanged);
     // Runs again whenever the user logs in or out.
@@ -76,10 +91,13 @@ class _AuthGateState extends State<AuthGate> {
     });
     try {
       final user = await AuthService.currentProfile();
+      final seenTutorial = user == null || user.isAdmin ? true : await PrefsService.seenTutorial(user.id);
       if (!mounted) return;
       setState(() {
         _user = user;
+        _seenTutorial = seenTutorial;
         _loading = false;
+        _firstLoadDone = true;
       });
       if (user == null) {
         await RealtimeService.stop();
@@ -91,6 +109,7 @@ class _AuthGateState extends State<AuthGate> {
       setState(() {
         _error = errorText(e);
         _loading = false;
+        _firstLoadDone = true;
       });
     }
   }
@@ -123,17 +142,29 @@ class _AuthGateState extends State<AuthGate> {
 
   @override
   Widget build(BuildContext context) {
+    // a soft fade between splash, tutorial, login and home
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 450),
+      child: _screen(),
+    );
+  }
+
+  Widget _screen() {
+    if (!_splashDone || !_firstLoadDone) {
+      return const SplashScreen(key: ValueKey('splash'));
+    }
     if (_loading) {
-      return const Scaffold(body: LoadingView());
+      return const Scaffold(key: ValueKey('loading'), body: LoadingView());
     }
     if (_error != null) {
       return Scaffold(
+        key: const ValueKey('error'),
         appBar: AppBar(
           title: const Text('Kabadiya'),
           actions: [
             TextButton(
               onPressed: () => db.auth.signOut(),
-              child: const Text('Log out', style: TextStyle(color: Colors.white)),
+              child: const Text('Log out'),
             ),
           ],
         ),
@@ -143,12 +174,28 @@ class _AuthGateState extends State<AuthGate> {
     final user = _user;
     if (user == null) {
       if (!_seenWelcome) {
-        return WelcomeScreen(onDone: () => setState(() => _seenWelcome = true));
+        return WelcomeScreen(
+          key: const ValueKey('welcome'),
+          onDone: () async {
+            await PrefsService.setSeenWelcome();
+            if (mounted) setState(() => _seenWelcome = true);
+          },
+        );
       }
-      return const LoginScreen();
+      return const LoginScreen(key: ValueKey('login'));
     }
-    if (user.isAdmin) return AdminHome(user: user);
-    if (user.isCollector) return CollectorHome(user: user, onProfileChanged: _loadProfile);
-    return SellerHome(user: user, onProfileChanged: _loadProfile);
+    if (!_seenTutorial) {
+      return WelcomeScreen(
+        key: ValueKey('tutorial${user.id}'),
+        role: user.role,
+        onDone: () async {
+          await PrefsService.setSeenTutorial(user.id);
+          if (mounted) setState(() => _seenTutorial = true);
+        },
+      );
+    }
+    if (user.isAdmin) return AdminHome(key: ValueKey('admin${user.id}'), user: user);
+    if (user.isCollector) return CollectorHome(key: ValueKey('collector${user.id}'), user: user, onProfileChanged: _loadProfile);
+    return SellerHome(key: ValueKey('seller${user.id}'), user: user, onProfileChanged: _loadProfile);
   }
 }

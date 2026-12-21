@@ -66,14 +66,53 @@ class _LoginScreenState extends State<LoginScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Image.asset('assets/images/logo-mark.png', height: 84),
-                    const SizedBox(height: 12),
-                    const Text('Kabadiya',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900, color: AppColors.green900)),
-                    const Text('Turn your scrap into cash',
-                        textAlign: TextAlign.center, style: TextStyle(color: AppColors.muted)),
-                    const SizedBox(height: 24),
+                    // mint card with the logo, like the big picture cards of the tutorial
+                    Container(
+                      height: 190,
+                      decoration: BoxDecoration(color: AppColors.lime, borderRadius: BorderRadius.circular(32)),
+                      child: Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          Positioned(
+                            right: -30,
+                            top: -30,
+                            child: Container(
+                              width: 150,
+                              height: 150,
+                              decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.white.withValues(alpha: 0.35)),
+                            ),
+                          ),
+                          Positioned(
+                            left: -20,
+                            bottom: -40,
+                            child: Container(
+                              width: 120,
+                              height: 120,
+                              decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.white.withValues(alpha: 0.25)),
+                            ),
+                          ),
+                          Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.all(10),
+                                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(26)),
+                                child: Image.asset('assets/images/logo-mark.png', height: 72),
+                              ),
+                              const SizedBox(height: 10),
+                              const Text('Kabadiya',
+                                  style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800, letterSpacing: -0.8, color: AppColors.green900)),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 26),
+                    const Text('Welcome back',
+                        style: TextStyle(fontSize: 28, fontWeight: FontWeight.w800, letterSpacing: -0.6, color: AppColors.green900)),
+                    const SizedBox(height: 4),
+                    const Text('Log in to turn your scrap into cash.', style: TextStyle(color: AppColors.muted, fontSize: 15)),
+                    const SizedBox(height: 22),
                     if (!AppConfig.isConfigured)
                       Container(
                         margin: const EdgeInsets.only(bottom: 16),
@@ -121,7 +160,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       ],
                     ),
                     const SizedBox(height: 8),
-                    BusyButton(text: 'Log in', busy: _busy, onPressed: _login),
+                    BusyButton(text: 'Log in', busy: _busy, onPressed: _login, icon: Icons.arrow_forward_rounded),
                     const SizedBox(height: 12),
                     OutlinedButton(
                       onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const RegisterScreen())),

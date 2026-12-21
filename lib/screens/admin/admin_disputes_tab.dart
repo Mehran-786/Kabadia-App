@@ -4,6 +4,7 @@ import '../../services/dispute_service.dart';
 import '../../services/supabase_service.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/format.dart';
+import '../../widgets/kb_ui.dart';
 import '../../widgets/kb_widgets.dart';
 import '../../widgets/state_views.dart';
 import '../common/listing_detail_screen.dart';
@@ -135,14 +136,7 @@ class _AdminDisputesTabState extends State<AdminDisputesTab> {
       length: 2,
       child: Column(
         children: [
-          Container(
-            color: Colors.white,
-            child: const TabBar(
-              labelColor: AppColors.green700,
-              indicatorColor: AppColors.green700,
-              tabs: [Tab(text: 'Open'), Tab(text: 'Resolved')],
-            ),
-          ),
+          const KbTabBar(tabs: [Tab(text: 'Open'), Tab(text: 'Resolved')]),
           Expanded(
             child: FutureView<List<Dispute>>(
               future: _future,

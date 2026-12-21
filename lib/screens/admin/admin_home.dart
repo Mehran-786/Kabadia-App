@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../models/app_user.dart';
 import '../../widgets/app_drawer.dart';
+import '../../widgets/kb_nav_bar.dart';
+import '../../widgets/kb_ui.dart';
 import 'admin_dashboard_tab.dart';
 import 'admin_disputes_tab.dart';
 import 'admin_listings_screen.dart';
@@ -11,7 +13,7 @@ import 'activity_screen.dart';
 import 'transactions_screen.dart';
 import 'wallet_requests_screen.dart';
 
-// Admin home: BottomNavigationBar (5 tabs) + Drawer (listings, payments, activity log).
+// Admin home: floating bottom bar (4 tabs + "Stats" button for analytics) + Drawer (listings, payments, activity log).
 class AdminHome extends StatefulWidget {
   final AppUser user;
   const AdminHome({super.key, required this.user});
@@ -37,7 +39,7 @@ class _AdminHomeState extends State<AdminHome> {
       const AnalyticsTab(),
     ];
     return Scaffold(
-      appBar: AppBar(title: Text(_titles[_index])),
+      appBar: kbHomeBar(title: _titles[_index], greetName: _index == 0 ? widget.user.fullName.split(' ').first : null),
       drawer: AppDrawer(
         user: widget.user,
         extra: [
@@ -48,15 +50,17 @@ class _AdminHomeState extends State<AdminHome> {
         ],
       ),
       body: pages[_index],
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _index,
+      bottomNavigationBar: KbNavBar(
+        index: _index == 4 ? -1 : _index,
         onTap: _goTo,
+        actionLabel: 'Stats',
+        actionSelected: _index == 4,
+        onAction: () => _goTo(4),
         items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.dashboard_outlined), label: 'Hub'),
-          BottomNavigationBarItem(icon: Icon(Icons.people_outline), label: 'Users'),
-          BottomNavigationBarItem(icon: Icon(Icons.price_change_outlined), label: 'Rates'),
-          BottomNavigationBarItem(icon: Icon(Icons.report_problem_outlined), label: 'Disputes'),
-          BottomNavigationBarItem(icon: Icon(Icons.bar_chart), label: 'Analytics'),
+          KbNavItem(Icons.space_dashboard_outlined, Icons.space_dashboard_rounded, 'Hub'),
+          KbNavItem(Icons.people_outline_rounded, Icons.people_rounded, 'Users'),
+          KbNavItem(Icons.price_change_outlined, Icons.price_change_rounded, 'Rates'),
+          KbNavItem(Icons.report_problem_outlined, Icons.report_problem_rounded, 'Disputes'),
         ],
       ),
     );
