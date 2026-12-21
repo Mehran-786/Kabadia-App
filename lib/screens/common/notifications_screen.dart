@@ -101,7 +101,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                     }
                   },
                   child: Card(
-                    color: n.isRead ? Colors.white : AppColors.green50,
+                    color: n.isRead ? AppColors.surface : AppColors.green50,
                     child: ListTile(
                       leading: Icon(_iconFor(n.kind), color: AppColors.green700),
                       title: Text(n.title, style: TextStyle(fontWeight: n.isRead ? FontWeight.w500 : FontWeight.w800)),

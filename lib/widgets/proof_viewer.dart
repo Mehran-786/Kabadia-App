@@ -30,7 +30,7 @@ class _ProofImageState extends State<ProofImage> {
         if (snap.hasError) {
           return Padding(
             padding: const EdgeInsets.all(12),
-            child: Text('Could not load the screenshot: ${errorText(snap.error!)}', style: const TextStyle(color: AppColors.red)),
+            child: Text('Could not load the screenshot: ${errorText(snap.error!)}', style: TextStyle(color: AppColors.red)),
           );
         }
         if (!snap.hasData) return const SizedBox(height: 160, child: LoadingView());

@@ -94,7 +94,7 @@ class _SchedulesScreenState extends State<SchedulesScreen> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Switch(value: s.active, onChanged: (v) => _toggle(s, v)),
-                      IconButton(icon: const Icon(Icons.delete_outline, color: AppColors.red), onPressed: () => _delete(s)),
+                      IconButton(icon: Icon(Icons.delete_outline, color: AppColors.red), onPressed: () => _delete(s)),
                     ],
                   ),
                 ),

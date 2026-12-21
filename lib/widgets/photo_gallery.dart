@@ -12,7 +12,7 @@ class PhotoGallery extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (photos.isEmpty) {
-      return const Text('No photos added.', style: TextStyle(color: AppColors.muted));
+      return Text('No photos added.', style: TextStyle(color: AppColors.muted));
     }
     return SizedBox(
       height: 110,
@@ -62,7 +62,7 @@ class PhotoGallery extends StatelessWidget {
                     child: InkWell(
                       onTap: () => onDelete!(p),
                       child: Container(
-                        decoration: const BoxDecoration(color: AppColors.red, shape: BoxShape.circle),
+                        decoration: BoxDecoration(color: AppColors.red, shape: BoxShape.circle),
                         padding: const EdgeInsets.all(3),
                         child: const Icon(Icons.close, size: 16, color: Colors.white),
                       ),

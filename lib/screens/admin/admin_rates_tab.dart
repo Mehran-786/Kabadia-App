@@ -87,12 +87,12 @@ class _AdminRatesTabState extends State<AdminRatesTab> {
                         if (latest[m] != null)
                           IconButton(
                             tooltip: 'Undo latest',
-                            icon: const Icon(Icons.undo, color: AppColors.red),
+                            icon: Icon(Icons.undo, color: AppColors.red),
                             onPressed: () => _undo(latest[m]!),
                           ),
                         IconButton(
                           tooltip: 'Set new rate',
-                          icon: const Icon(Icons.edit, color: AppColors.green700),
+                          icon: Icon(Icons.edit, color: AppColors.green700),
                           onPressed: () => _set(m),
                         ),
                       ],
@@ -105,7 +105,7 @@ class _AdminRatesTabState extends State<AdminRatesTab> {
                   dense: true,
                   leading: const Icon(Icons.history, size: 18),
                   title: Text('${materialName(r.material)}: ${money(r.ratePerKg)}/kg'),
-                  trailing: Text(formatDate(r.createdAt), style: const TextStyle(fontSize: 11, color: AppColors.muted)),
+                  trailing: Text(formatDate(r.createdAt), style: TextStyle(fontSize: 11, color: AppColors.muted)),
                 ),
             ],
           ),

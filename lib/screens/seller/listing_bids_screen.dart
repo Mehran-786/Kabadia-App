@@ -87,7 +87,7 @@ class _ListingBidsScreenState extends State<ListingBidsScreen> {
                           StarRow(b.ratingAvg),
                           const SizedBox(width: 6),
                           Text(b.ratingCount == 0 ? 'New collector' : '${b.ratingAvg} (${b.ratingCount})',
-                              style: const TextStyle(color: AppColors.muted, fontSize: 12)),
+                              style: TextStyle(color: AppColors.muted, fontSize: 12)),
                         ]),
                         const Divider(),
                         for (final item in widget.listing.items)
@@ -106,7 +106,7 @@ class _ListingBidsScreenState extends State<ListingBidsScreen> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             const Text('Estimated total'),
-                            Text(money(total), style: const TextStyle(fontWeight: FontWeight.w900, color: AppColors.green700, fontSize: 18)),
+                            Text(money(total), style: TextStyle(fontWeight: FontWeight.w900, color: AppColors.green700, fontSize: 18)),
                           ],
                         ),
                         if (b.note.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 6), child: Text('"${b.note}"')),

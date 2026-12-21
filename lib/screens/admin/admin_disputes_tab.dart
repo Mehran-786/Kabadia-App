@@ -82,7 +82,7 @@ class _AdminDisputesTabState extends State<AdminDisputesTab> {
                     Expanded(child: Text(d.place.isEmpty ? 'Listing' : d.place, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16))),
                     StatusChip(d.status, label: d.status == 'open' ? 'Open dispute' : 'Resolved'),
                   ]),
-                  Text('Raised by ${d.raisedByName} on ${formatDate(d.createdAt)}', style: const TextStyle(color: AppColors.muted, fontSize: 12)),
+                  Text('Raised by ${d.raisedByName} on ${formatDate(d.createdAt)}', style: TextStyle(color: AppColors.muted, fontSize: 12)),
                   if (d.totalAmount != null) Text('Amount: ${money(d.totalAmount)}', style: const TextStyle(fontWeight: FontWeight.w700)),
                   const SizedBox(height: 6),
                   Text(d.reason),
@@ -109,7 +109,7 @@ class _AdminDisputesTabState extends State<AdminDisputesTab> {
                         ),
                         OutlinedButton(
                           style: OutlinedButton.styleFrom(
-                              minimumSize: const Size(0, 38), foregroundColor: AppColors.red, side: const BorderSide(color: AppColors.red)),
+                              minimumSize: const Size(0, 38), foregroundColor: AppColors.red, side: BorderSide(color: AppColors.red)),
                           onPressed: () => _resolve(d, 'cancel'),
                           child: const Text('Cancel listing'),
                         ),

@@ -124,7 +124,7 @@ class _SellerDashboardTabState extends State<SellerDashboardTab> {
               ),
               const SectionHeader('Sold by material'),
               if ((d.stats['by_material'] as List).isEmpty)
-                const Text('Nothing sold yet.', style: TextStyle(color: AppColors.muted))
+                Text('Nothing sold yet.', style: TextStyle(color: AppColors.muted))
               else
                 Card(
                   child: Padding(
@@ -150,7 +150,7 @@ class _SellerDashboardTabState extends State<SellerDashboardTab> {
                 ),
               SectionHeader('Latest listings', action: 'See all', onAction: () => widget.goToTab(1)),
               if (d.recent.isEmpty)
-                const Text('You have not listed any scrap yet.', style: TextStyle(color: AppColors.muted))
+                Text('You have not listed any scrap yet.', style: TextStyle(color: AppColors.muted))
               else
                 for (final l in d.recent)
                   ListingCard(

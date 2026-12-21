@@ -94,13 +94,13 @@ class WithdrawalTile extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 6),
-            if (showUser) Text('${w.user.name}  |  ${w.user.email}', style: const TextStyle(color: AppColors.muted)),
+            if (showUser) Text('${w.user.name}  |  ${w.user.email}', style: TextStyle(color: AppColors.muted)),
             Text('${w.methodName}: ${w.accountLine}'),
             Text('Account holder: ${w.accountTitle}'),
-            Text(formatDate(w.createdAt), style: const TextStyle(color: AppColors.muted, fontSize: 12)),
+            Text(formatDate(w.createdAt), style: TextStyle(color: AppColors.muted, fontSize: 12)),
             if (w.status == 'paid' && w.adminReference.isNotEmpty) Text('Transfer ref: ${w.adminReference}'),
             if (w.status == 'rejected' && w.rejectReason.isNotEmpty)
-              Text('Rejected: ${w.rejectReason} (money returned to wallet)', style: const TextStyle(color: AppColors.red)),
+              Text('Rejected: ${w.rejectReason} (money returned to wallet)', style: TextStyle(color: AppColors.red)),
             if (actions.isNotEmpty) ...[
               const SizedBox(height: 8),
               Wrap(spacing: 8, children: actions),

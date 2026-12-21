@@ -6,6 +6,7 @@ import '../screens/common/notifications_screen.dart';
 import '../screens/common/profile_screen.dart';
 import '../screens/common/rates_screen.dart';
 import '../services/auth_service.dart';
+import '../services/prefs_service.dart';
 import '../theme/app_theme.dart';
 import '../utils/format.dart';
 import 'kb_widgets.dart';
@@ -37,7 +38,7 @@ class AppDrawer extends StatelessWidget {
         children: [
           Container(
             width: double.infinity,
-            color: AppColors.green900,
+            color: AppColors.ink,
             padding: EdgeInsets.fromLTRB(20, MediaQuery.of(context).padding.top + 20, 20, 20),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -59,7 +60,7 @@ class AppDrawer extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
                       decoration: BoxDecoration(color: AppColors.lime, borderRadius: BorderRadius.circular(20)),
                       child: Text(roleNames[user.role] ?? user.role,
-                          style: const TextStyle(color: AppColors.green900, fontWeight: FontWeight.w700, fontSize: 12)),
+                          style: const TextStyle(color: AppColors.onLime, fontWeight: FontWeight.w700, fontSize: 12)),
                     ),
                     const SizedBox(width: 8),
                     StatusChip(user.verificationStatus),
@@ -79,23 +80,32 @@ class AppDrawer extends StatelessWidget {
                     onTap: () => _open(context, e.screen()),
                   ),
                 if (extra.isNotEmpty) const Divider(),
+                SwitchListTile(
+                  secondary: Icon(AppColors.dark ? Icons.dark_mode_rounded : Icons.dark_mode_outlined, color: AppColors.green700),
+                  title: const Text('Dark mode'),
+                  value: AppColors.dark,
+                  onChanged: (v) {
+                    ThemeController.set(v);
+                    PrefsService.setDarkMode(v);
+                  },
+                ),
                 ListTile(
-                  leading: const Icon(Icons.notifications_outlined, color: AppColors.green700),
+                  leading: Icon(Icons.notifications_outlined, color: AppColors.green700),
                   title: const Text('Notifications'),
                   onTap: () => _open(context, const NotificationsScreen()),
                 ),
                 ListTile(
-                  leading: const Icon(Icons.price_change_outlined, color: AppColors.green700),
+                  leading: Icon(Icons.price_change_outlined, color: AppColors.green700),
                   title: const Text('Market rates'),
                   onTap: () => _open(context, const RatesScreen()),
                 ),
                 ListTile(
-                  leading: const Icon(Icons.person_outline, color: AppColors.green700),
+                  leading: Icon(Icons.person_outline, color: AppColors.green700),
                   title: const Text('My profile'),
                   onTap: () => _open(context, const ProfileScreen()),
                 ),
                 ListTile(
-                  leading: const Icon(Icons.school_outlined, color: AppColors.green700),
+                  leading: Icon(Icons.school_outlined, color: AppColors.green700),
                   title: const Text('App tutorial'),
                   onTap: () {
                     Navigator.pop(context); // close the drawer
@@ -109,7 +119,7 @@ class AppDrawer extends StatelessWidget {
                   },
                 ),
                 ListTile(
-                  leading: const Icon(Icons.info_outline, color: AppColors.green700),
+                  leading: Icon(Icons.info_outline, color: AppColors.green700),
                   title: const Text('About, how it works, contact'),
                   onTap: () => _open(context, const InfoScreen()),
                 ),
@@ -118,8 +128,8 @@ class AppDrawer extends StatelessWidget {
           ),
           const Divider(height: 1),
           ListTile(
-            leading: const Icon(Icons.logout, color: AppColors.red),
-            title: const Text('Log out', style: TextStyle(color: AppColors.red, fontWeight: FontWeight.w700)),
+            leading: Icon(Icons.logout, color: AppColors.red),
+            title: Text('Log out', style: TextStyle(color: AppColors.red, fontWeight: FontWeight.w700)),
             onTap: () async {
               final ok = await confirmDialog(context, 'Log out', 'Do you want to log out?', yes: 'Log out');
               if (ok) {

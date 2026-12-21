@@ -94,7 +94,7 @@ class _PlaceBidScreenState extends State<PlaceBidScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Text('Your bid is sealed: only the seller can see it.', style: TextStyle(color: AppColors.muted)),
+              Text('Your bid is sealed: only the seller can see it.', style: TextStyle(color: AppColors.muted)),
               const SizedBox(height: 12),
               for (final item in widget.listing.items)
                 Card(
@@ -109,10 +109,10 @@ class _PlaceBidScreenState extends State<PlaceBidScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(materialName(item.material), style: const TextStyle(fontWeight: FontWeight.w800)),
-                              Text('${kg(item.estMinKg)} - ${kg(item.estMaxKg)}', style: const TextStyle(color: AppColors.muted)),
+                              Text('${kg(item.estMinKg)} - ${kg(item.estMaxKg)}', style: TextStyle(color: AppColors.muted)),
                               if (_marketRates[item.material] != null)
                                 Text('Guide rate ${money(_marketRates[item.material])}/kg',
-                                    style: const TextStyle(color: AppColors.blue, fontSize: 12)),
+                                    style: TextStyle(color: AppColors.blue, fontSize: 12)),
                             ],
                           ),
                         ),

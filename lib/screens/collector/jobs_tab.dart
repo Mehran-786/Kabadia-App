@@ -80,9 +80,9 @@ class _JobsTabState extends State<JobsTab> {
       case 'arrived':
         return BusyButton(text: 'Enter weights', busy: busy, icon: Icons.scale, onPressed: () => _weights(job));
       case 'weighed':
-        return const Text('Waiting for the seller to approve the payment.', style: TextStyle(color: AppColors.yellow700));
+        return Text('Waiting for the seller to approve the payment.', style: TextStyle(color: AppColors.yellow700));
       case 'disputed':
-        return const Text('A dispute is open. An admin will decide.', style: TextStyle(color: AppColors.red));
+        return Text('A dispute is open. An admin will decide.', style: TextStyle(color: AppColors.red));
       default:
         return Text(statusName(job.status));
     }
@@ -137,7 +137,7 @@ class _JobsTabState extends State<JobsTab> {
                         Padding(
                           padding: const EdgeInsets.only(top: 6),
                           child: Text('Total ${money(job.totalAmount)}',
-                              style: const TextStyle(fontWeight: FontWeight.w900, color: AppColors.green700, fontSize: 16)),
+                              style: TextStyle(fontWeight: FontWeight.w900, color: AppColors.green700, fontSize: 16)),
                         ),
                       const SizedBox(height: 10),
                       _actionButton(job),

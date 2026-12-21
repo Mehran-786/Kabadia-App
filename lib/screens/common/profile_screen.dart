@@ -126,12 +126,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 width: 92,
                                 height: 92,
                                 padding: const EdgeInsets.all(4),
-                                decoration: const BoxDecoration(
+                                decoration: BoxDecoration(
                                   shape: BoxShape.circle,
                                   gradient: SweepGradient(colors: [AppColors.lime, AppColors.green600, AppColors.accent, AppColors.lime]),
                                 ),
                                 child: Container(
-                                  decoration: const BoxDecoration(shape: BoxShape.circle, color: AppColors.ink),
+                                  decoration: BoxDecoration(shape: BoxShape.circle, color: AppColors.ink),
                                   alignment: Alignment.center,
                                   child: Text(_initials(user.fullName),
                                       style: const TextStyle(color: Colors.white, fontSize: 30, fontWeight: FontWeight.w800)),
@@ -143,7 +143,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 textAlign: TextAlign.center,
                                 style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800, letterSpacing: -0.5)),
                             const SizedBox(height: 2),
-                            Text(user.email, textAlign: TextAlign.center, style: const TextStyle(color: AppColors.muted)),
+                            Text(user.email, textAlign: TextAlign.center, style: TextStyle(color: AppColors.muted)),
                             const SizedBox(height: 10),
                             Wrap(
                               alignment: WrapAlignment.center,

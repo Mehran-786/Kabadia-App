@@ -41,7 +41,7 @@ class _RatesScreenState extends State<RatesScreen> {
               itemCount: rates.length + 1,
               itemBuilder: (context, i) {
                 if (i == 0) {
-                  return const Padding(
+                  return Padding(
                     padding: EdgeInsets.only(bottom: 8),
                     child: Text('Guide rates per kg. Collectors bid their own rate on every listing.',
                         style: TextStyle(color: AppColors.muted)),
@@ -54,7 +54,7 @@ class _RatesScreenState extends State<RatesScreen> {
                     title: Text(materialName(r.material), style: const TextStyle(fontWeight: FontWeight.w700)),
                     subtitle: Text('Updated ${formatDate(r.createdAt)}'),
                     trailing: Text('${money(r.ratePerKg)}/kg',
-                        style: const TextStyle(fontWeight: FontWeight.w800, color: AppColors.green700, fontSize: 16)),
+                        style: TextStyle(fontWeight: FontWeight.w800, color: AppColors.green700, fontSize: 16)),
                   ),
                 );
               },

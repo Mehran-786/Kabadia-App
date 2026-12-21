@@ -137,7 +137,7 @@ class _AnalyticsTabState extends State<AnalyticsTab> {
                       InfoRow('Average error', '${acc['avg_abs_error_pct']} %'),
                       InfoRow('Within range', '${acc['within_range_pct']} %'),
                       const SizedBox(height: 6),
-                      const Text(
+                      Text(
                         'Compares the weight range the seller estimated with the real weight. No AI model is used.',
                         style: TextStyle(color: AppColors.muted, fontSize: 12),
                       ),

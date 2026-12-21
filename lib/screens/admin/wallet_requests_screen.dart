@@ -113,7 +113,7 @@ class _WalletRequestsScreenState extends State<WalletRequestsScreen> {
                       ),
                       OutlinedButton(
                         style: OutlinedButton.styleFrom(
-                            minimumSize: const Size(0, 38), foregroundColor: AppColors.red, side: const BorderSide(color: AppColors.red)),
+                            minimumSize: const Size(0, 38), foregroundColor: AppColors.red, side: BorderSide(color: AppColors.red)),
                         onPressed: _busy ? null : () => _rejectWithdrawal(w),
                         child: const Text('Reject'),
                       ),

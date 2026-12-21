@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../config/app_config.dart';
 import '../../services/auth_service.dart';
 import '../../services/prefs_service.dart';
@@ -59,123 +60,153 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 440),
-              child: Form(
-                key: _formKey,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    // mint card with the logo, like the big picture cards of the tutorial
-                    Container(
-                      height: 190,
-                      decoration: BoxDecoration(gradient: AppColors.limeGradient, borderRadius: BorderRadius.circular(32)),
-                      child: Stack(
-                        alignment: Alignment.center,
-                        children: [
-                          Positioned(
-                            right: -30,
-                            top: -30,
-                            child: Container(
-                              width: 150,
-                              height: 150,
-                              decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.white.withValues(alpha: 0.35)),
-                            ),
-                          ),
-                          Positioned(
-                            left: -20,
-                            bottom: -40,
-                            child: Container(
-                              width: 120,
-                              height: 120,
-                              decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.white.withValues(alpha: 0.25)),
-                            ),
-                          ),
-                          Column(
-                            mainAxisSize: MainAxisSize.min,
+        child: Stack(
+          children: [
+            Center(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(24),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 440),
+                  child: Form(
+                    key: _formKey,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        // mint card with the logo, like the big picture cards of the tutorial
+                        Container(
+                          height: 190,
+                          decoration: BoxDecoration(gradient: AppColors.limeGradient, borderRadius: BorderRadius.circular(32)),
+                          child: Stack(
+                            alignment: Alignment.center,
                             children: [
-                              Container(
-                                padding: const EdgeInsets.all(10),
-                                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(26)),
-                                child: Image.asset('assets/images/logo-mark.png', height: 72),
+                              Positioned(
+                                right: -30,
+                                top: -30,
+                                child: Container(
+                                  width: 150,
+                                  height: 150,
+                                  decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.white.withValues(alpha: 0.35)),
+                                ),
                               ),
-                              const SizedBox(height: 10),
-                              const Text('Kabadiya',
-                                  style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800, letterSpacing: -0.8, color: AppColors.green900)),
+                              Positioned(
+                                left: -20,
+                                bottom: -40,
+                                child: Container(
+                                  width: 120,
+                                  height: 120,
+                                  decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.white.withValues(alpha: 0.25)),
+                                ),
+                              ),
+                              Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Container(
+                                    padding: const EdgeInsets.all(10),
+                                    decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(26)),
+                                    child: Image.asset('assets/images/logo-mark.png', height: 72),
+                                  ),
+                                  const SizedBox(height: 10),
+                                  Text(
+                                    'Kabadiya',
+                                    style: TextStyle(
+                                      fontSize: 26,
+                                      fontWeight: FontWeight.w800,
+                                      letterSpacing: -0.8,
+                                      color: AppColors.green900,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ],
                           ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 26),
-                    const Text('Welcome back',
-                        style: TextStyle(fontSize: 28, fontWeight: FontWeight.w800, letterSpacing: -0.6, color: AppColors.green900)),
-                    const SizedBox(height: 4),
-                    const Text('Log in to turn your scrap into cash.', style: TextStyle(color: AppColors.muted, fontSize: 15)),
-                    const SizedBox(height: 22),
-                    if (!AppConfig.isConfigured)
-                      Container(
-                        margin: const EdgeInsets.only(bottom: 16),
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(color: AppColors.yellow100, borderRadius: BorderRadius.circular(12)),
-                        child: const Text(
-                          'Setup needed: put your Supabase URL and anon key in lib/config/app_config.dart (see README).',
-                          style: TextStyle(color: AppColors.yellow700),
                         ),
-                      ),
-                    TextFormField(
-                      controller: _emailController,
-                      keyboardType: TextInputType.emailAddress,
-                      decoration: const InputDecoration(labelText: 'Email', prefixIcon: Icon(Icons.email_outlined)),
-                      validator: (v) {
-                        final t = (v ?? '').trim();
-                        if (t.isEmpty) return 'Enter your email';
-                        if (!t.contains('@') || !t.contains('.')) return 'Enter a valid email';
-                        return null;
-                      },
-                    ),
-                    const SizedBox(height: 14),
-                    TextFormField(
-                      controller: _passwordController,
-                      obscureText: _hidePassword,
-                      decoration: InputDecoration(
-                        labelText: 'Password',
-                        prefixIcon: const Icon(Icons.lock_outline),
-                        suffixIcon: IconButton(
-                          icon: Icon(_hidePassword ? Icons.visibility_off : Icons.visibility),
-                          onPressed: () => setState(() => _hidePassword = !_hidePassword),
+                        const SizedBox(height: 26),
+                        Text(
+                          'Welcome back',
+                          style: TextStyle(
+                            fontSize: 28,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: -0.6,
+                            color: AppColors.green900,
+                          ),
                         ),
-                      ),
-                      validator: (v) => (v ?? '').isEmpty ? 'Enter your password' : null,
-                    ),
-                    Row(
-                      children: [
-                        Checkbox(value: _remember, onChanged: (v) => setState(() => _remember = v ?? true)),
-                        const Expanded(child: Text('Remember email')),
-                        TextButton(
-                          onPressed: () =>
-                              Navigator.push(context, MaterialPageRoute(builder: (_) => const ForgotPasswordScreen())),
-                          child: const Text('Forgot password?'),
+                        const SizedBox(height: 4),
+                        Text('Log in to turn your scrap into cash.', style: TextStyle(color: AppColors.muted, fontSize: 15)),
+                        const SizedBox(height: 22),
+                        if (!AppConfig.isConfigured)
+                          Container(
+                            margin: const EdgeInsets.only(bottom: 16),
+                            padding: const EdgeInsets.all(12),
+                            decoration: BoxDecoration(color: AppColors.yellow100, borderRadius: BorderRadius.circular(12)),
+                            child: Text(
+                              'Setup needed: put your Supabase URL and anon key in lib/config/app_config.dart (see README).',
+                              style: TextStyle(color: AppColors.yellow700),
+                            ),
+                          ),
+                        TextFormField(
+                          controller: _emailController,
+                          keyboardType: TextInputType.emailAddress,
+                          decoration: const InputDecoration(labelText: 'Email', prefixIcon: Icon(Icons.email_outlined)),
+                          validator: (v) {
+                            final t = (v ?? '').trim();
+                            if (t.isEmpty) return 'Enter your email';
+                            if (!t.contains('@') || !t.contains('.')) return 'Enter a valid email';
+                            return null;
+                          },
+                        ),
+                        const SizedBox(height: 14),
+                        TextFormField(
+                          controller: _passwordController,
+                          obscureText: _hidePassword,
+                          decoration: InputDecoration(
+                            labelText: 'Password',
+                            prefixIcon: const Icon(Icons.lock_outline),
+                            suffixIcon: IconButton(
+                              icon: Icon(_hidePassword ? Icons.visibility_off : Icons.visibility),
+                              onPressed: () => setState(() => _hidePassword = !_hidePassword),
+                            ),
+                          ),
+                          validator: (v) => (v ?? '').isEmpty ? 'Enter your password' : null,
+                        ),
+                        Row(
+                          children: [
+                            Checkbox(value: _remember, onChanged: (v) => setState(() => _remember = v ?? true)),
+                            const Expanded(child: Text('Remember email')),
+                            TextButton(
+                              onPressed: () =>
+                                  Navigator.push(context, MaterialPageRoute(builder: (_) => const ForgotPasswordScreen())),
+                              child: const Text('Forgot password?'),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 4),
+                        MathCaptcha(key: _captchaKey),
+                        const SizedBox(height: 16),
+                        BusyButton(text: 'Log in', busy: _busy, onPressed: _login, icon: Icons.arrow_forward_rounded),
+                        const SizedBox(height: 12),
+                        OutlinedButton(
+                          onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const RegisterScreen())),
+                          child: const Text('Create a new account'),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 4),
-                    MathCaptcha(key: _captchaKey),
-                    const SizedBox(height: 16),
-                    BusyButton(text: 'Log in', busy: _busy, onPressed: _login, icon: Icons.arrow_forward_rounded),
-                    const SizedBox(height: 12),
-                    OutlinedButton(
-                      onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const RegisterScreen())),
-                      child: const Text('Create a new account'),
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ),
-          ),
+            Positioned(
+              top: 8,
+              right: 12,
+              child: IconButton.filledTonal(
+                tooltip: 'Dark mode',
+                onPressed: () {
+                  ThemeController.set(!AppColors.dark);
+                  PrefsService.setDarkMode(AppColors.dark);
+                },
+                icon: Icon(AppColors.dark ? Icons.light_mode_rounded : Icons.dark_mode_rounded),
+              ),
+            ),
+          ],
         ),
       ),
     );

@@ -20,6 +20,11 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // Connect to Supabase (set the URL and key in lib/config/app_config.dart).
   await Supabase.initialize(url: AppConfig.supabaseUrl, publishableKey: AppConfig.supabaseAnonKey);
+  // Light or dark: the saved choice, otherwise the phone's setting.
+  final saved = await PrefsService.darkMode();
+  final phoneDark = WidgetsBinding.instance.platformDispatcher.platformBrightness == Brightness.dark;
+  AppColors.dark = saved ?? phoneDark;
+  ThemeController.isDark.value = AppColors.dark;
   runApp(const KabadiyaApp());
 }
 
@@ -28,10 +33,19 @@ class KabadiyaApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // builds the app again with the new colours when dark mode is switched
+    return ValueListenableBuilder<bool>(
+      valueListenable: ThemeController.isDark,
+      builder: (context, isDark, _) => _app(),
+    );
+  }
+
+  Widget _app() {
     return MaterialApp(
       title: 'Kabadiya',
       debugShowCheckedModeBanner: false,
       theme: buildTheme(),
+      themeAnimationDuration: Duration.zero,
       // Big phones often use a large system font. Keep it readable but stop it from breaking the layout.
       builder: (context, child) {
         final media = MediaQuery.of(context);

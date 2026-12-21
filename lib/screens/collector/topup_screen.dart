@@ -120,7 +120,7 @@ class _TopupScreenState extends State<TopupScreen> {
           if (_screenshotError != null)
             Padding(
               padding: const EdgeInsets.only(top: 6, left: 4),
-              child: Text(_screenshotError!, style: const TextStyle(color: AppColors.red, fontSize: 12)),
+              child: Text(_screenshotError!, style: TextStyle(color: AppColors.red, fontSize: 12)),
             ),
           const SizedBox(height: 20),
           BusyButton(text: 'Submit request', busy: _busy, icon: Icons.send, onPressed: _submit),

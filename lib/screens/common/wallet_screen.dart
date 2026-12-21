@@ -132,7 +132,7 @@ class _WalletScreenState extends State<WalletScreen> {
                           ),
                         ElevatedButton.icon(
                           style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.white, foregroundColor: AppColors.green900, minimumSize: const Size(0, 46)),
+                              backgroundColor: Colors.white, foregroundColor: AppColors.onLime, minimumSize: const Size(0, 46)),
                           onPressed: () => _withdraw(data.balance),
                           icon: const Icon(Icons.arrow_downward),
                           label: const Text('Withdraw'),
@@ -166,7 +166,7 @@ class _WalletScreenState extends State<WalletScreen> {
                                 '${money((i.finalWeightKg ?? 0) * (i.acceptedRate ?? 0))}'),
                           const Divider(),
                           Text('Total ${money(l.totalAmount)}',
-                              style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 18, color: AppColors.green700)),
+                              style: TextStyle(fontWeight: FontWeight.w900, fontSize: 18, color: AppColors.green700)),
                           const SizedBox(height: 8),
                           Row(
                             children: [

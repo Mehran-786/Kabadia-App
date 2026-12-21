@@ -59,17 +59,17 @@ class ListingCard extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       listing.items.map((i) => '${kg(i.estMinKg)}-${kg(i.estMaxKg)}').join('  |  '),
-                      style: const TextStyle(color: AppColors.muted, fontSize: 13),
+                      style: TextStyle(color: AppColors.muted, fontSize: 13),
                     ),
                     const SizedBox(height: 2),
                     Row(
                       children: [
-                        const Icon(Icons.place_outlined, size: 14, color: AppColors.muted),
+                        Icon(Icons.place_outlined, size: 14, color: AppColors.muted),
                         const SizedBox(width: 2),
                         Expanded(
                           child: Text(
                             listing.place.isEmpty ? 'Location pinned' : listing.place,
-                            style: const TextStyle(color: AppColors.muted, fontSize: 13),
+                            style: TextStyle(color: AppColors.muted, fontSize: 13),
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
@@ -79,13 +79,13 @@ class ListingCard extends StatelessWidget {
                       Text('Seller: ${listing.sellerName}', style: const TextStyle(fontSize: 13)),
                     if (listing.status == 'open')
                       Text(timeLeft(listing.biddingClosesAt),
-                          style: const TextStyle(color: AppColors.accent600, fontSize: 13, fontWeight: FontWeight.w600)),
+                          style: TextStyle(color: AppColors.accent600, fontSize: 13, fontWeight: FontWeight.w600)),
                     if (listing.totalAmount != null)
-                      Text(money(listing.totalAmount), style: const TextStyle(fontWeight: FontWeight.w800, color: AppColors.green700)),
+                      Text(money(listing.totalAmount), style: TextStyle(fontWeight: FontWeight.w800, color: AppColors.green700)),
                     if (extra != null)
                       Padding(
                         padding: const EdgeInsets.only(top: 2),
-                        child: Text(extra!, style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.blue)),
+                        child: Text(extra!, style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.blue)),
                       ),
                   ],
                 ),

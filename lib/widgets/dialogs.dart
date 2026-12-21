@@ -29,7 +29,7 @@ Future<Map<String, double>?> askWeights(BuildContext context, List<ListingItem> 
             children: [
               if (balance != null)
                 Text('Your wallet balance: ${money(balance)}\nThe total is paid from it when the seller approves.',
-                    style: const TextStyle(color: AppColors.muted, fontSize: 13)),
+                    style: TextStyle(color: AppColors.muted, fontSize: 13)),
               for (final i in items)
                 Padding(
                   padding: const EdgeInsets.only(top: 10),

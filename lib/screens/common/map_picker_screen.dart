@@ -142,7 +142,7 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
           ),
           Container(
             width: double.infinity,
-            color: Colors.white,
+            color: AppColors.surface,
             padding: const EdgeInsets.all(14),
             child: SafeArea(
               top: false,
@@ -154,7 +154,7 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
                         ? 'Tap the map to drop a pin.'
                         : (_address.isEmpty ? 'Pin dropped.' : _address) +
                             (_city.isEmpty ? '' : ', $_city'),
-                    style: const TextStyle(color: AppColors.muted),
+                    style: TextStyle(color: AppColors.muted),
                   ),
                   const SizedBox(height: 10),
                   SizedBox(

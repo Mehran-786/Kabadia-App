@@ -99,7 +99,7 @@ class MaterialAvatar extends StatelessWidget {
           width: size,
           height: size,
           color: AppColors.green100,
-          child: const Icon(Icons.recycling, color: AppColors.green700),
+          child: Icon(Icons.recycling, color: AppColors.green700),
         ),
       ),
     );
@@ -116,7 +116,7 @@ class SectionTitle extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(top: 20, bottom: 8),
-      child: Text(text, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, letterSpacing: -0.3, color: AppColors.green900)),
+      child: Text(text, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, letterSpacing: -0.3, color: AppColors.green900)),
     );
   }
 }
@@ -133,7 +133,7 @@ class InfoRow extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(width: 110, child: Text(label, style: const TextStyle(color: AppColors.muted))),
+          SizedBox(width: 110, child: Text(label, style: TextStyle(color: AppColors.muted))),
           Expanded(child: Text(value, style: const TextStyle(fontWeight: FontWeight.w600))),
         ],
       ),
@@ -145,16 +145,17 @@ class StatCard extends StatelessWidget {
   final String label;
   final String value;
   final IconData icon;
-  final Color color;
+  final Color? color; // null = the main green
   final bool dark; // black card (the first number on a dashboard)
-  const StatCard({super.key, required this.label, required this.value, required this.icon, this.color = AppColors.green700, this.dark = false});
+  const StatCard({super.key, required this.label, required this.value, required this.icon, this.color, this.dark = false});
 
   @override
   Widget build(BuildContext context) {
+    final color = this.color ?? AppColors.green700;
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: dark ? AppColors.ink : Colors.white,
+        color: dark ? AppColors.ink : AppColors.surface,
         borderRadius: BorderRadius.circular(24),
         border: dark ? null : Border.all(color: AppColors.border),
       ),
@@ -165,7 +166,7 @@ class StatCard extends StatelessWidget {
             width: 38,
             height: 38,
             decoration: BoxDecoration(color: dark ? AppColors.lime : color.withValues(alpha: 0.12), shape: BoxShape.circle),
-            child: Icon(icon, size: 20, color: dark ? AppColors.green900 : color),
+            child: Icon(icon, size: 20, color: dark ? AppColors.onLime : color),
           ),
           const SizedBox(height: 14),
           FittedBox(

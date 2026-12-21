@@ -31,7 +31,7 @@ class RoundIconButton extends StatelessWidget {
               height: 44,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: light ? Colors.white : AppColors.ink,
+                color: light ? AppColors.surface : AppColors.ink,
                 border: light ? Border.all(color: AppColors.border) : null,
               ),
               child: Icon(icon, size: 21, color: light ? AppColors.green900 : Colors.white),
@@ -116,7 +116,7 @@ class PillTag extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: dark ? Colors.white.withValues(alpha: 0.12) : Colors.white,
+        color: dark ? Colors.white.withValues(alpha: 0.12) : AppColors.surface,
         borderRadius: BorderRadius.circular(20),
         border: dark ? null : Border.all(color: AppColors.border),
       ),
@@ -147,7 +147,7 @@ class CircleGo extends StatelessWidget {
   const CircleGo({
     super.key,
     this.color = AppColors.lime,
-    this.iconColor = AppColors.green900,
+    this.iconColor = AppColors.onLime,
     this.icon = Icons.arrow_forward_rounded,
     this.size = 40,
   });
@@ -175,8 +175,8 @@ class HeroCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dark = style == 'dark';
-    final bg = dark ? AppColors.ink : (style == 'mint' ? AppColors.lime : Colors.white);
-    final fg = dark ? Colors.white : AppColors.green900;
+    final bg = dark ? AppColors.ink : (style == 'mint' ? AppColors.lime : AppColors.surface);
+    final fg = dark ? Colors.white : (style == 'mint' ? AppColors.onLime : AppColors.green900);
     return Material(
       color: bg,
       borderRadius: BorderRadius.circular(26),
@@ -211,8 +211,8 @@ class HeroCard extends StatelessWidget {
                   const SizedBox(width: 6),
                   CircleGo(
                     size: 34,
-                    color: dark ? AppColors.lime : AppColors.ink,
-                    iconColor: dark ? AppColors.green900 : Colors.white,
+                    color: dark || AppColors.dark ? AppColors.lime : AppColors.ink,
+                    iconColor: dark || AppColors.dark ? AppColors.onLime : Colors.white,
                   ),
                 ],
               ),
@@ -238,7 +238,7 @@ class ActionTile extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Material(
-        color: Colors.white,
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(24),
         clipBehavior: Clip.antiAlias,
         child: Ink(
@@ -304,14 +304,14 @@ class SectionHeader extends StatelessWidget {
                   children: [
                     Text(
                       action!,
-                      style: const TextStyle(color: AppColors.muted, fontSize: 13, fontWeight: FontWeight.w600),
+                      style: TextStyle(color: AppColors.muted, fontSize: 13, fontWeight: FontWeight.w600),
                     ),
                     const SizedBox(width: 6),
                     Container(
                       width: 24,
                       height: 24,
-                      decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
-                      child: const Icon(Icons.chevron_right_rounded, size: 18, color: AppColors.green900),
+                      decoration: BoxDecoration(color: AppColors.surface, shape: BoxShape.circle),
+                      child: Icon(Icons.chevron_right_rounded, size: 18, color: AppColors.green900),
                     ),
                   ],
                 ),
@@ -333,7 +333,7 @@ class SettingsGroup extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 6),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(24),
         border: Border.all(color: AppColors.border),
       ),
@@ -375,7 +375,7 @@ class SettingsRow extends StatelessWidget {
             if (value != null)
               Padding(
                 padding: const EdgeInsets.only(right: 6),
-                child: Text(value!, style: const TextStyle(color: AppColors.muted, fontSize: 13)),
+                child: Text(value!, style: TextStyle(color: AppColors.muted, fontSize: 13)),
               ),
             Icon(Icons.chevron_right_rounded, color: c.withValues(alpha: 0.5)),
           ],
@@ -402,7 +402,7 @@ class QuoteCard extends StatelessWidget {
             width: 46,
             height: 46,
             decoration: BoxDecoration(color: AppColors.lime, borderRadius: BorderRadius.circular(14)),
-            child: const Icon(Icons.format_quote_rounded, color: AppColors.green900),
+            child: const Icon(Icons.format_quote_rounded, color: AppColors.onLime),
           ),
           const SizedBox(width: 14),
           Expanded(
@@ -487,7 +487,7 @@ class KbTabBar extends StatelessWidget implements PreferredSizeWidget {
       child: Container(
         padding: const EdgeInsets.all(4),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: AppColors.surface,
           borderRadius: BorderRadius.circular(30),
           border: Border.all(color: AppColors.border),
         ),

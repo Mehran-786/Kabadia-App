@@ -77,7 +77,7 @@ class KbNavBar extends StatelessWidget {
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [const Color(0xFF2A3D31).withValues(alpha: 0.55), const Color(0xFF10231A).withValues(alpha: 0.62)],
+              colors: [const Color(0xFF22342A).withValues(alpha: 0.74), const Color(0xFF0B1A12).withValues(alpha: 0.82)],
             ),
             border: Border.all(color: Colors.white.withValues(alpha: 0.22)),
           ),
@@ -115,11 +115,7 @@ class KbNavBar extends StatelessWidget {
               AnimatedScale(
                 duration: const Duration(milliseconds: 260),
                 scale: selected ? 1.08 : 1,
-                child: Icon(
-                  selected ? item.activeIcon : item.icon,
-                  size: 23,
-                  color: selected ? Colors.white : const Color(0xFFD5DAD7),
-                ),
+                child: Icon(selected ? item.activeIcon : item.icon, size: 23, color: Colors.white),
               ),
               const SizedBox(height: 2),
               Padding(
@@ -132,8 +128,8 @@ class KbNavBar extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 12,
                       height: 1.1,
-                      color: selected ? Colors.white : const Color(0xFFD5DAD7),
-                      fontWeight: selected ? FontWeight.w800 : FontWeight.w500,
+                      color: Colors.white,
+                      fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
                     ),
                   ),
                 ),
@@ -173,38 +169,34 @@ class _ActionRing extends StatelessWidget {
             padding: const EdgeInsets.all(4.5),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              gradient: const SweepGradient(
+              gradient: SweepGradient(
                 startAngle: 0,
                 endAngle: 6.2832,
                 colors: [
                   AppColors.lime,
                   AppColors.limeDark,
-                  AppColors.green600,
-                  AppColors.green700,
+                  Color(0xFF4E9A2A),
+                  Color(0xFF2F6B1F),
                   AppColors.accent,
                   AppColors.lime,
                 ],
                 stops: [0.0, 0.25, 0.5, 0.62, 0.82, 1.0],
               ),
             ),
-            child: ClipOval(
-              child: BackdropFilter(
-                filter: ImageFilter.blur(sigmaX: 22, sigmaY: 22),
-                child: Container(
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: (selected ? AppColors.ink : const Color(0xFF22342A)).withValues(alpha: 0.62),
-                  ),
-                  alignment: Alignment.center,
-                  padding: const EdgeInsets.all(8),
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(
-                      label,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w800, letterSpacing: -0.3),
-                    ),
-                  ),
+            // solid dark centre (no glass), so the main action stands out
+            child: Container(
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: selected ? const Color(0xFF0B1A12) : const Color(0xFF10231A),
+              ),
+              alignment: Alignment.center,
+              padding: const EdgeInsets.all(8),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w800, letterSpacing: -0.3),
                 ),
               ),
             ),

@@ -78,7 +78,7 @@ class _ItemsEditorState extends State<ItemsEditor> {
                       if (drafts.length > 1)
                         IconButton(
                           tooltip: 'Remove',
-                          icon: const Icon(Icons.delete_outline, color: AppColors.red),
+                          icon: Icon(Icons.delete_outline, color: AppColors.red),
                           onPressed: () => setState(() {
                             drafts[index].dispose();
                             drafts.removeAt(index);

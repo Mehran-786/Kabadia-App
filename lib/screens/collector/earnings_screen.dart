@@ -98,7 +98,7 @@ class _EarningsScreenState extends State<EarningsScreen> {
                               child: Row(
                                 children: [
                                   Text(avg.toStringAsFixed(1),
-                                      style: const TextStyle(fontSize: 38, fontWeight: FontWeight.w900, color: AppColors.green700)),
+                                      style: TextStyle(fontSize: 38, fontWeight: FontWeight.w900, color: AppColors.green700)),
                                   const SizedBox(width: 12),
                                   Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,

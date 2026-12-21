@@ -115,8 +115,8 @@ class _ChatScreenState extends State<ChatScreen> {
       child: Center(
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
-          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20), border: Border.all(color: AppColors.border)),
-          child: Text(text, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.muted)),
+          decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(20), border: Border.all(color: AppColors.border)),
+          child: Text(text, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.muted)),
         ),
       ),
     );
@@ -155,7 +155,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                                   constraints: BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.75),
                                   decoration: BoxDecoration(
-                                    color: mine ? AppColors.lime : Colors.white,
+                                    color: mine ? AppColors.lime : AppColors.surface,
                                     borderRadius: BorderRadius.only(
                                       topLeft: const Radius.circular(18),
                                       topRight: const Radius.circular(18),
@@ -167,11 +167,11 @@ class _ChatScreenState extends State<ChatScreen> {
                                   child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.end,
                                     children: [
-                                      Text(m.body, style: const TextStyle(color: AppColors.green900, fontSize: 15)),
+                                      Text(m.body, style: TextStyle(color: mine ? AppColors.onLime : AppColors.green900, fontSize: 15)),
                                       const SizedBox(height: 2),
                                       Text(
                                         _time(m.createdAt) + (mine && m.readAt != null ? '  ✓✓' : ''),
-                                        style: TextStyle(fontSize: 10.5, color: mine ? AppColors.green700 : AppColors.muted),
+                                        style: TextStyle(fontSize: 10.5, color: mine ? const Color(0xFF2F6B1F) : AppColors.muted),
                                       ),
                                     ],
                                   ),

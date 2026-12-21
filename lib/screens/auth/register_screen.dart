@@ -107,7 +107,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     margin: const EdgeInsets.only(top: 10),
                     padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(color: AppColors.yellow100, borderRadius: BorderRadius.circular(12)),
-                    child: const Text('Businesses and collectors need admin approval before they can start.',
+                    child: Text('Businesses and collectors need admin approval before they can start.',
                         style: TextStyle(color: AppColors.yellow700)),
                   ),
                 const SizedBox(height: 16),

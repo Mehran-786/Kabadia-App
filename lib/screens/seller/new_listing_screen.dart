@@ -125,7 +125,7 @@ class _NewListingScreenState extends State<NewListingScreen> {
   @override
   Widget build(BuildContext context) {
     if (!widget.approved) {
-      return const Center(
+      return Center(
         child: Padding(
           padding: EdgeInsets.all(24),
           child: Text('Your account is waiting for admin approval. You can list scrap after it is approved.',
@@ -144,7 +144,7 @@ class _NewListingScreenState extends State<NewListingScreen> {
             ItemsEditor(drafts: _items),
             const SectionTitle('2. Photos (up to 8)'),
             if (_photos.isEmpty)
-              const Text('Photos help collectors give better bids.', style: TextStyle(color: AppColors.muted)),
+              Text('Photos help collectors give better bids.', style: TextStyle(color: AppColors.muted)),
             if (_photos.isNotEmpty)
               SizedBox(
                 height: 150,
@@ -170,7 +170,7 @@ class _NewListingScreenState extends State<NewListingScreen> {
                                 child: InkWell(
                                   onTap: () => setState(() => _photos.removeAt(i)),
                                   child: Container(
-                                    decoration: const BoxDecoration(color: AppColors.red, shape: BoxShape.circle),
+                                    decoration: BoxDecoration(color: AppColors.red, shape: BoxShape.circle),
                                     padding: const EdgeInsets.all(3),
                                     child: const Icon(Icons.close, size: 16, color: Colors.white),
                                   ),
@@ -200,7 +200,7 @@ class _NewListingScreenState extends State<NewListingScreen> {
             const SectionTitle('3. Where is it?'),
             LocationEditor(draft: _location),
             const SizedBox(height: 8),
-            const Text(
+            Text(
               'Collectors only see an approximate area. Your exact address is shared with the collector you choose.',
               style: TextStyle(color: AppColors.muted, fontSize: 13),
             ),

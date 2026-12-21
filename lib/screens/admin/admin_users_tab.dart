@@ -73,10 +73,10 @@ class _AdminUsersTabState extends State<AdminUsersTab> {
                       StatusChip(u.verificationStatus),
                     ],
                   ),
-                  Text('${roleNames[u.role]}  |  ${u.email}', style: const TextStyle(color: AppColors.muted)),
+                  Text('${roleNames[u.role]}  |  ${u.email}', style: TextStyle(color: AppColors.muted)),
                   if (u.phone.isNotEmpty) Text(u.phone),
                   if ((u.businessName ?? '').isNotEmpty) Text('Business: ${u.businessName} (${u.businessType ?? ''})'),
-                  Text('Joined ${formatDate(u.createdAt)}', style: const TextStyle(color: AppColors.muted, fontSize: 12)),
+                  Text('Joined ${formatDate(u.createdAt)}', style: TextStyle(color: AppColors.muted, fontSize: 12)),
                   const SizedBox(height: 8),
                   Wrap(
                     spacing: 8,
@@ -90,7 +90,7 @@ class _AdminUsersTabState extends State<AdminUsersTab> {
                       if (u.verificationStatus != 'rejected' && !u.isAdmin)
                         OutlinedButton(
                           style: OutlinedButton.styleFrom(
-                              minimumSize: const Size(0, 38), foregroundColor: AppColors.red, side: const BorderSide(color: AppColors.red)),
+                              minimumSize: const Size(0, 38), foregroundColor: AppColors.red, side: BorderSide(color: AppColors.red)),
                           onPressed: () => _verify(u, 'rejected'),
                           child: const Text('Reject'),
                         ),

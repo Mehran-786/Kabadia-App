@@ -27,6 +27,17 @@ class PrefsService {
     await p.setBool('seen_welcome', true);
   }
 
+  // Dark mode: null = never chosen (then the phone's own setting is used).
+  static Future<bool?> darkMode() async {
+    final p = await SharedPreferences.getInstance();
+    return p.getBool('dark_mode');
+  }
+
+  static Future<void> setDarkMode(bool value) async {
+    final p = await SharedPreferences.getInstance();
+    await p.setBool('dark_mode', value);
+  }
+
   // The role tutorial is shown once per account (after the first sign-in on this phone).
   static Future<bool> seenTutorial(String userId) async {
     final p = await SharedPreferences.getInstance();

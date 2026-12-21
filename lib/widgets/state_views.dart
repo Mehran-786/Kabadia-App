@@ -11,7 +11,7 @@ class LoadingView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Center(child: CircularProgressIndicator(color: AppColors.green700));
+    return Center(child: CircularProgressIndicator(color: AppColors.green700));
   }
 }
 
@@ -28,9 +28,9 @@ class ErrorView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.error_outline, size: 48, color: AppColors.red),
+            Icon(Icons.error_outline, size: 48, color: AppColors.red),
             const SizedBox(height: 12),
-            Text(message, textAlign: TextAlign.center, style: const TextStyle(color: AppColors.red)),
+            Text(message, textAlign: TextAlign.center, style: TextStyle(color: AppColors.red)),
             const SizedBox(height: 16),
             OutlinedButton.icon(onPressed: onRetry, icon: const Icon(Icons.refresh), label: const Text('Try again')),
           ],
@@ -55,7 +55,7 @@ class EmptyView extends StatelessWidget {
           children: [
             Icon(icon, size: 56, color: AppColors.muted),
             const SizedBox(height: 12),
-            Text(text, textAlign: TextAlign.center, style: const TextStyle(color: AppColors.muted, fontSize: 16)),
+            Text(text, textAlign: TextAlign.center, style: TextStyle(color: AppColors.muted, fontSize: 16)),
           ],
         ),
       ),

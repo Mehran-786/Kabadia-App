@@ -151,7 +151,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                                 child: Text(
                                   slides[i].chip,
                                   style: TextStyle(
-                                    color: i == _page ? AppColors.green900 : Colors.white70,
+                                    color: i == _page ? AppColors.onLime : Colors.white70,
                                     fontWeight: FontWeight.w700,
                                   ),
                                 ),
@@ -175,7 +175,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                           child: ElevatedButton(
                             style: ElevatedButton.styleFrom(
                               backgroundColor: Colors.white,
-                              foregroundColor: AppColors.green900,
+                              foregroundColor: AppColors.onLime,
                               minimumSize: const Size(64, 58),
                             ),
                             onPressed: _next,

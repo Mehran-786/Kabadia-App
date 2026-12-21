@@ -72,7 +72,7 @@ class _HistoryTabState extends State<HistoryTab> {
                             DataCell(Text(p.otherName)),
                             DataCell(Text(money(p.amount), style: const TextStyle(fontWeight: FontWeight.w700))),
                             DataCell(p.rating == null
-                                ? const Text('Rate it', style: TextStyle(color: AppColors.blue))
+                                ? Text('Rate it', style: TextStyle(color: AppColors.blue))
                                 : StarRow(p.rating!.toDouble())),
                           ],
                         ),

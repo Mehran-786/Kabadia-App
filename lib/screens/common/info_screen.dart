@@ -69,7 +69,7 @@ class InfoScreen extends StatelessWidget {
             ),
             ListView(
               padding: const EdgeInsets.all(16),
-              children: const [
+              children: [
                 Card(
                   child: ListTile(
                     leading: Icon(Icons.email_outlined, color: AppColors.green700),

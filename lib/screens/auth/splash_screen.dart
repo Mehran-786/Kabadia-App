@@ -24,7 +24,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     final logo = CurvedAnimation(parent: _anim, curve: Curves.easeOutBack);
     final text = CurvedAnimation(parent: _anim, curve: const Interval(0.35, 1, curve: Curves.easeOut));
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.background,
       body: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -41,7 +41,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
               opacity: text,
               child: SlideTransition(
                 position: Tween(begin: const Offset(0, 0.4), end: Offset.zero).animate(text),
-                child: const Column(
+                child: Column(
                   children: [
                     Text('Kabadiya',
                         style: TextStyle(fontSize: 32, fontWeight: FontWeight.w800, letterSpacing: -1, color: AppColors.green900)),

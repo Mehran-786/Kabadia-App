@@ -240,15 +240,15 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
             ),
             const SizedBox(height: 6),
             if (l.sellerName.isNotEmpty) Text('Seller: ${l.sellerName}'),
-            Text('Listed: ${formatDate(l.createdAt)}', style: const TextStyle(color: AppColors.muted)),
+            Text('Listed: ${formatDate(l.createdAt)}', style: TextStyle(color: AppColors.muted)),
             if (l.status == 'open')
               Text('Bidding: ${timeLeft(l.biddingClosesAt)}',
-                  style: const TextStyle(color: AppColors.accent600, fontWeight: FontWeight.w700)),
+                  style: TextStyle(color: AppColors.accent600, fontWeight: FontWeight.w700)),
             if (l.totalAmount != null)
               Padding(
                 padding: const EdgeInsets.only(top: 6),
                 child: Text('Total: ${money(l.totalAmount)}',
-                    style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: AppColors.green700)),
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: AppColors.green700)),
               ),
           ],
         ),
@@ -332,7 +332,7 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
                   if (exact.landmark.isNotEmpty) InfoRow('Landmark', exact.landmark),
                   if (exact.gateNote.isNotEmpty) InfoRow('Gate note', exact.gateNote),
                 ] else
-                  const Text('Only the approximate area is shown. The exact address is shared with the collector whose bid is accepted.',
+                  Text('Only the approximate area is shown. The exact address is shared with the collector whose bid is accepted.',
                       style: TextStyle(color: AppColors.muted)),
               ],
             ),
@@ -346,7 +346,7 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
     final b = d.acceptedBid!;
     return Card(
       child: ListTile(
-        leading: const CircleAvatar(backgroundColor: AppColors.green100, child: Icon(Icons.local_shipping, color: AppColors.green700)),
+        leading: CircleAvatar(backgroundColor: AppColors.green100, child: Icon(Icons.local_shipping, color: AppColors.green700)),
         title: Text(b.collectorName, style: const TextStyle(fontWeight: FontWeight.w800)),
         subtitle: Row(
           children: [
@@ -357,7 +357,7 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
         ),
         trailing: d.listing.acceptedBidId != null
             ? IconButton(
-                icon: const Icon(Icons.chat, color: AppColors.green700),
+                icon: Icon(Icons.chat, color: AppColors.green700),
                 tooltip: 'Open chat',
                 onPressed: () => Navigator.push(
                   context,
@@ -425,7 +425,7 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
                       Text(statusName(d.events[i].status), style: const TextStyle(fontWeight: FontWeight.w700)),
                       Text(
                         '${formatDate(d.events[i].createdAt)}${d.events[i].note.isEmpty ? '' : ' - ${d.events[i].note}'}',
-                        style: const TextStyle(color: AppColors.muted, fontSize: 13),
+                        style: TextStyle(color: AppColors.muted, fontSize: 13),
                       ),
                     ],
                   ),
@@ -460,7 +460,7 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
         if (l.status == 'open') widgets.add(gap());
         if (l.status == 'accepted') widgets.add(const SectionTitle('Actions'));
         widgets.add(OutlinedButton.icon(
-          style: OutlinedButton.styleFrom(foregroundColor: AppColors.red, side: const BorderSide(color: AppColors.red)),
+          style: OutlinedButton.styleFrom(foregroundColor: AppColors.red, side: BorderSide(color: AppColors.red)),
           onPressed: _busy ? null : () => _cancel(l),
           icon: const Icon(Icons.cancel_outlined),
           label: const Text('Cancel listing'),
@@ -551,7 +551,7 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
     if (d.me.isAdmin && !['completed', 'cancelled', 'expired'].contains(l.status)) {
       widgets.add(const SectionTitle('Admin'));
       widgets.add(OutlinedButton.icon(
-        style: OutlinedButton.styleFrom(foregroundColor: AppColors.red, side: const BorderSide(color: AppColors.red)),
+        style: OutlinedButton.styleFrom(foregroundColor: AppColors.red, side: BorderSide(color: AppColors.red)),
         onPressed: _busy ? null : () => _cancel(l),
         icon: const Icon(Icons.cancel_outlined),
         label: const Text('Cancel this listing'),
