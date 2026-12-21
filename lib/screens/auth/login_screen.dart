@@ -75,6 +75,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         // mint card with the logo, like the big picture cards of the tutorial
                         Container(
                           height: 190,
+                          clipBehavior: Clip.antiAlias, // keeps the round circles inside the rounded corners
                           decoration: BoxDecoration(gradient: AppColors.limeGradient, borderRadius: BorderRadius.circular(32)),
                           child: Stack(
                             alignment: Alignment.center,
@@ -112,7 +113,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                       fontSize: 26,
                                       fontWeight: FontWeight.w800,
                                       letterSpacing: -0.8,
-                                      color: AppColors.green900,
+                                      color: AppColors.onLime,
                                     ),
                                   ),
                                 ],

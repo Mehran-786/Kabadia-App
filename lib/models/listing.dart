@@ -155,6 +155,6 @@ class Listing {
   }
 
   String get place => [area, city].where((s) => s.isNotEmpty).join(', ');
-  String get materialsText => items.map((i) => materialName(i.material)).join(', ');
+  String get materialsText => items.map((i) => itemTitle(i.material, i.label)).join(', ');
   double get estimatedKgMiddle => items.fold(0, (sum, i) => sum + i.middleKg);
 }

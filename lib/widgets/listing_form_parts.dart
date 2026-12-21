@@ -90,7 +90,12 @@ class _ItemsEditorState extends State<ItemsEditor> {
                   TextFormField(
                     controller: drafts[index].label,
                     maxLength: 60,
-                    decoration: const InputDecoration(labelText: 'Description (optional)', counterText: ''),
+                    // for 'Other' the seller must say what it is (for example a TV or a fan)
+                    decoration: InputDecoration(
+                      labelText: drafts[index].material == 'other' ? 'What is it? (for example TV, fan)' : 'Description (optional)',
+                      counterText: '',
+                    ),
+                    validator: (v) => drafts[index].material == 'other' && (v ?? '').trim().length < 2 ? 'Write what it is' : null,
                   ),
                   const SizedBox(height: 10),
                   Row(
@@ -129,7 +134,7 @@ class _ItemsEditorState extends State<ItemsEditor> {
               ),
             ),
           ),
-        if (drafts.length < materialKeys.length)
+        if (drafts.length < materialKeys.length && drafts.length < 8)
           OutlinedButton.icon(onPressed: _add, icon: const Icon(Icons.add), label: const Text('Add another material')),
       ],
     );

@@ -162,7 +162,7 @@ class _WalletScreenState extends State<WalletScreen> {
                           Text(l.place.isEmpty ? 'Weighed listing' : l.place, style: const TextStyle(fontWeight: FontWeight.w800)),
                           const SizedBox(height: 6),
                           for (final i in l.items)
-                            Text('${materialName(i.material)}: ${kg(i.finalWeightKg)} x ${money(i.acceptedRate)} = '
+                            Text('${itemTitle(i.material, i.label)}: ${kg(i.finalWeightKg)} x ${money(i.acceptedRate)} = '
                                 '${money((i.finalWeightKg ?? 0) * (i.acceptedRate ?? 0))}'),
                           const Divider(),
                           Text('Total ${money(l.totalAmount)}',

@@ -376,3 +376,53 @@ begin
     end if;
   end loop;
 end $$;
+
+-- 14. Materials list in the database, so the admin can add new scrap types (for example a TV)
+--     with a picture and a rate, and sellers can pick "Other" and type what it is.
+create table if not exists materials (
+  key text primary key check (key ~ '^[a-z0-9_]{2,30}$'),
+  name text not null check (char_length(name) between 2 and 40),
+  image_url text,                     -- picture uploaded by the admin (null = built-in picture)
+  created_by uuid references profiles(id) on delete set null,
+  created_at timestamptz not null default now()
+);
+insert into materials(key, name) values
+  ('paper','Paper'),('books','Books'),('cardboard','Cardboard'),('plastic','Plastic'),
+  ('iron','Iron'),('aluminium','Aluminium'),('copper','Copper'),('ewaste','E-waste'),('other','Other')
+on conflict (key) do nothing;
+
+-- the fixed lists are replaced by a link to the materials table
+do $$
+declare c record;
+begin
+  for c in select conrelid::regclass::text tbl, conname from pg_constraint
+           where contype = 'c' and conrelid in ('public.rates'::regclass, 'public.listing_items'::regclass)
+             and pg_get_constraintdef(oid) like '%ewaste%'
+  loop
+    execute format('alter table %s drop constraint %I', c.tbl, c.conname);
+  end loop;
+end $$;
+alter table rates drop constraint if exists rates_material_fk;
+alter table rates add constraint rates_material_fk foreign key (material) references materials(key);
+alter table listing_items drop constraint if exists listing_items_material_fk;
+alter table listing_items add constraint listing_items_material_fk foreign key (material) references materials(key);
+-- "Other" needs a short description of what it is
+alter table listing_items drop constraint if exists listing_items_other_label;
+alter table listing_items add constraint listing_items_other_label check (material <> 'other' or char_length(trim(label)) >= 2);
+
+alter table materials enable row level security;
+drop policy if exists materials_select on materials;
+create policy materials_select on materials for select to anon, authenticated using (true);
+drop policy if exists materials_insert on materials;
+create policy materials_insert on materials for insert to authenticated with check (is_admin());
+drop policy if exists materials_update on materials;
+create policy materials_update on materials for update to authenticated using (is_admin()) with check (is_admin());
+grant select on materials to anon, authenticated;
+grant insert, update on materials to authenticated;
+
+do $$
+begin
+  if not exists (select 1 from pg_publication_tables where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'materials') then
+    alter publication supabase_realtime add table public.materials;
+  end if;
+end $$;

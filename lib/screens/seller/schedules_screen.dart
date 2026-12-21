@@ -88,7 +88,7 @@ class _SchedulesScreenState extends State<SchedulesScreen> {
                     child: Text(weekdayNames[s.weekday].substring(0, 3), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800)),
                   ),
                   title: Text('Every ${weekdayNames[s.weekday]}', style: const TextStyle(fontWeight: FontWeight.w800)),
-                  subtitle: Text('${s.items.map((ListingItem e) => materialName(e.material)).join(', ')}\n${s.address}'),
+                  subtitle: Text('${s.items.map((ListingItem e) => itemTitle(e.material, e.label)).join(', ')}\n${s.address}'),
                   isThreeLine: true,
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,

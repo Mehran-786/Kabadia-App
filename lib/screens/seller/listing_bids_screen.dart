@@ -96,7 +96,7 @@ class _ListingBidsScreenState extends State<ListingBidsScreen> {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Text(materialName(item.material)),
+                                Flexible(child: Text(itemTitle(item.material, item.label))),
                                 Text('${money(b.rateFor(item.material))}/kg', style: const TextStyle(fontWeight: FontWeight.w700)),
                               ],
                             ),

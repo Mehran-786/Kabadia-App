@@ -108,7 +108,7 @@ class _PlaceBidScreenState extends State<PlaceBidScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(materialName(item.material), style: const TextStyle(fontWeight: FontWeight.w800)),
+                              Text(itemTitle(item.material, item.label), style: const TextStyle(fontWeight: FontWeight.w800)),
                               Text('${kg(item.estMinKg)} - ${kg(item.estMaxKg)}', style: TextStyle(color: AppColors.muted)),
                               if (_marketRates[item.material] != null)
                                 Text('Guide rate ${money(_marketRates[item.material])}/kg',

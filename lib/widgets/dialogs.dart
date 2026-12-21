@@ -37,7 +37,7 @@ Future<Map<String, double>?> askWeights(BuildContext context, List<ListingItem> 
                     controller: controllers[i.material],
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
                     decoration: InputDecoration(
-                      labelText: '${materialName(i.material)} (kg)',
+                      labelText: '${itemTitle(i.material, i.label)} (kg)',
                       helperText: 'Seller estimate: ${kg(i.estMinKg)} - ${kg(i.estMaxKg)}',
                     ),
                     validator: (v) {

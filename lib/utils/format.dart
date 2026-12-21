@@ -1,13 +1,18 @@
 // Small helpers to show money, weights, dates and readable names.
 
-const List<String> materialKeys = [
-  'paper', 'books', 'cardboard', 'plastic', 'iron', 'aluminium', 'copper', 'ewaste',
+// Materials. These are the built-in ones; MaterialService.load() fills in the ones the admin added.
+// 'other' is always last: the seller types what it is in the description.
+final List<String> materialKeys = [
+  'paper', 'books', 'cardboard', 'plastic', 'iron', 'aluminium', 'copper', 'ewaste', 'other',
 ];
 
-const Map<String, String> materialNames = {
+final Map<String, String> materialNames = {
   'paper': 'Paper', 'books': 'Books', 'cardboard': 'Cardboard', 'plastic': 'Plastic',
-  'iron': 'Iron', 'aluminium': 'Aluminium', 'copper': 'Copper', 'ewaste': 'E-waste',
+  'iron': 'Iron', 'aluminium': 'Aluminium', 'copper': 'Copper', 'ewaste': 'E-waste', 'other': 'Other',
 };
+
+// Pictures uploaded by the admin for new materials (material key -> web address).
+final Map<String, String> materialImages = {};
 
 const Map<String, String> statusNames = {
   'open': 'Open for bids', 'accepted': 'Bid accepted', 'on_the_way': 'Collector on the way',
@@ -32,6 +37,10 @@ const List<String> weekdayNames = [
 const List<String> photoAngles = ['top', 'bottom', 'left', 'right', 'gate', 'collage', 'other'];
 
 String materialName(String key) => materialNames[key] ?? key;
+
+// Name of one item of a listing: for 'Other' the seller's own words are shown.
+String itemTitle(String material, String label) =>
+    material == 'other' && label.trim().isNotEmpty ? 'Other: ${label.trim()}' : materialName(material);
 String statusName(String key) => statusNames[key] ?? key;
 
 String money(num? value) {

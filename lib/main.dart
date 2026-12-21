@@ -10,6 +10,7 @@ import 'screens/auth/welcome_screen.dart';
 import 'screens/collector/collector_home.dart';
 import 'screens/seller/seller_home.dart';
 import 'services/auth_service.dart';
+import 'services/material_service.dart';
 import 'services/prefs_service.dart';
 import 'services/realtime_service.dart';
 import 'services/supabase_service.dart';
@@ -20,11 +21,14 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // Connect to Supabase (set the URL and key in lib/config/app_config.dart).
   await Supabase.initialize(url: AppConfig.supabaseUrl, publishableKey: AppConfig.supabaseAnonKey);
-  // Light or dark: the saved choice, otherwise the phone's setting.
+  // Light or dark: the saved choice, otherwise dark.
   final saved = await PrefsService.darkMode();
-  final phoneDark = WidgetsBinding.instance.platformDispatcher.platformBrightness == Brightness.dark;
-  AppColors.dark = saved ?? phoneDark;
+  AppColors.dark = saved ?? true; // dark mode is the default
   ThemeController.isDark.value = AppColors.dark;
+  // Materials list (new ones added by the admin). The built-in list is used if this fails.
+  try {
+    await MaterialService.load();
+  } catch (_) {}
   runApp(const KabadiyaApp());
 }
 

@@ -8,6 +8,7 @@ import '../../widgets/kb_ui.dart';
 import '../../widgets/dialogs.dart';
 import '../../widgets/kb_widgets.dart';
 import '../../widgets/state_views.dart';
+import 'add_material_screen.dart';
 
 // Admin: set the market rate of each material. The newest row of a material is
 // today's rate; "Undo" deletes it and brings the previous rate back.
@@ -47,6 +48,11 @@ class _AdminRatesTabState extends State<AdminRatesTab> {
     }
   }
 
+  Future<void> _addMaterial() async {
+    final added = await Navigator.push<bool>(context, MaterialPageRoute(builder: (_) => const AddMaterialScreen()));
+    if (added == true) _reload();
+  }
+
   Future<void> _undo(Rate latest) async {
     final ok = await confirmDialog(context, 'Undo rate', 'Delete the latest rate of ${materialName(latest.material)} and use the previous one?');
     if (!ok) return;
@@ -75,7 +81,14 @@ class _AdminRatesTabState extends State<AdminRatesTab> {
           child: ListView(
             padding: kbPagePadding(context, 12),
             children: [
-              for (final m in materialKeys)
+              // new kind of scrap, for example a TV
+              FilledButton.icon(
+                onPressed: _addMaterial,
+                icon: const Icon(Icons.add_rounded),
+                label: const Text('Add new material'),
+              ),
+              const SizedBox(height: 8),
+              for (final m in materialKeys.where((k) => k != 'other')) // 'Other' has no fixed rate
                 Card(
                   child: ListTile(
                     leading: MaterialAvatar(m),

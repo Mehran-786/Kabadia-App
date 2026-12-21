@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'material_service.dart';
 import 'supabase_service.dart';
 
 // Live updates. Supabase tells the app the moment a row changes (a new bid, a payment, a status ...),
@@ -10,7 +11,7 @@ class RealtimeService {
   static const List<String> _tables = [
     'listings', 'listing_items', 'listing_photos', 'listing_events', 'bids', 'bid_items', 'messages',
     'wallet_ledger', 'payments', 'disputes', 'ratings', 'schedules', 'notifications',
-    'topup_requests', 'withdrawals', 'profiles', 'rates',
+    'topup_requests', 'withdrawals', 'profiles', 'rates', 'materials',
   ];
 
   // Screens listen to this; it goes up by one every time something changed.
@@ -27,7 +28,8 @@ class RealtimeService {
         event: PostgresChangeEvent.all,
         schema: 'public',
         table: table,
-        callback: (_) => changes.value++,
+        // a new material: load the list again first, then refresh the screens
+        callback: (_) => table == 'materials' ? MaterialService.load().whenComplete(() => changes.value++) : changes.value++,
       );
     }
     var firstConnect = true;

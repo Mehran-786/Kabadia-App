@@ -90,20 +90,25 @@ class MaterialAvatar extends StatelessWidget {
   Widget build(BuildContext context) {
     return ClipRRect(
       borderRadius: BorderRadius.circular(size * 0.3),
-      child: Image.asset(
-        'assets/images/mat-$material.webp',
-        width: size,
-        height: size,
-        fit: BoxFit.cover,
-        errorBuilder: (c, e, s) => Container(
-          width: size,
-          height: size,
-          color: AppColors.green100,
-          child: Icon(Icons.recycling, color: AppColors.green700),
-        ),
-      ),
+      // picture uploaded by the admin, otherwise the built-in one
+      child: materialImages[material] != null
+          ? Image.network(materialImages[material]!, width: size, height: size, fit: BoxFit.cover, errorBuilder: (c, e, s) => _fallback())
+          : Image.asset(
+              'assets/images/mat-$material.webp',
+              width: size,
+              height: size,
+              fit: BoxFit.cover,
+              errorBuilder: (c, e, s) => _fallback(),
+            ),
     );
   }
+
+  Widget _fallback() => Container(
+        width: size,
+        height: size,
+        color: AppColors.green100,
+        child: Icon(material == 'other' ? Icons.category_outlined : Icons.recycling, color: AppColors.green700),
+      );
 }
 
 // ---- small building blocks ----
