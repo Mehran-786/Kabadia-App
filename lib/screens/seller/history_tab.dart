@@ -3,6 +3,7 @@ import '../../models/wallet.dart';
 import '../../services/wallet_service.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/format.dart';
+import '../../widgets/kb_ui.dart';
 import '../../widgets/kb_widgets.dart';
 import '../../widgets/state_views.dart';
 import '../common/listing_detail_screen.dart';
@@ -37,7 +38,7 @@ class _HistoryTabState extends State<HistoryTab> {
         return RefreshIndicator(
           onRefresh: () async => _reload(),
           child: ListView(
-            padding: const EdgeInsets.all(12),
+            padding: kbPagePadding(context, 12),
             children: [
               Row(
                 children: [

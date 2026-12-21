@@ -3,6 +3,7 @@ import '../../models/bid.dart';
 import '../../models/listing.dart';
 import '../../services/bid_service.dart';
 import '../../utils/format.dart';
+import '../../widgets/kb_ui.dart';
 import '../../widgets/listing_card.dart';
 import '../../widgets/state_views.dart';
 import '../common/listing_detail_screen.dart';
@@ -36,7 +37,7 @@ class _MyBidsTabState extends State<MyBidsTab> {
         return RefreshIndicator(
           onRefresh: () async => _reload(),
           child: ListView.builder(
-            padding: const EdgeInsets.all(12),
+            padding: kbPagePadding(context, 12),
             itemCount: rows.length,
             itemBuilder: (context, i) {
               final bid = rows[i].key;

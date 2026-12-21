@@ -94,7 +94,7 @@ class _BrowseTabState extends State<BrowseTab> {
                         : RefreshIndicator(
                             onRefresh: () async => _reload(),
                             child: ListView.builder(
-                              padding: const EdgeInsets.all(12),
+                              padding: kbPagePadding(context, 12),
                               itemCount: listings.length,
                               itemBuilder: (context, i) => ListingCard(listing: listings[i], onTap: () => _open(listings[i])),
                             ),

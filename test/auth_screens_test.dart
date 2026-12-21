@@ -27,7 +27,7 @@ void main() {
     await tester.pumpWidget(const MaterialApp(home: LoginScreen()));
     await tester.pumpAndSettle();
     final captcha = tester.state<MathCaptchaState>(find.byType(MathCaptcha));
-    final answer = find.widgetWithText(TextFormField, 'Answer');
+    final answer = find.descendant(of: find.byType(MathCaptcha), matching: find.byType(TextFormField));
     await tester.enterText(answer, '${captcha.expected + 1}');
     await tester.ensureVisible(find.text('Log in'));
     await tester.tap(find.text('Log in'));

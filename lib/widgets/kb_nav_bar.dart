@@ -1,6 +1,8 @@
 import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+
 import '../theme/app_theme.dart';
 
 // One tab of the bottom bar.
@@ -11,8 +13,9 @@ class KbNavItem {
   const KbNavItem(this.icon, this.activeIcon, this.label);
 }
 
-// Floating bottom bar (OLX style): a dark glass pill with the tabs,
-// and a round button with a coloured ring on the right for the main action.
+// Floating bottom bar (OLX style, glassmorphism): a see-through frosted pill with the tabs
+// (the page scrolls behind it, blurred), and a round glass button with a coloured ring for the main action.
+// The home screens use Scaffold(extendBody: true) so the content really goes behind the bar.
 class KbNavBar extends StatelessWidget {
   final List<KbNavItem> items;
   final int index; // selected tab, -1 = none
@@ -61,34 +64,24 @@ class KbNavBar extends StatelessWidget {
   }
 
   Widget _pill(double height) {
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(height),
-        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.22), blurRadius: 24, offset: const Offset(0, 10))],
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(height),
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
-          child: Container(
-            height: height,
-            padding: const EdgeInsets.all(5),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(height),
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [const Color(0xFF2A3D31).withValues(alpha: 0.95), const Color(0xFF10231A).withValues(alpha: 0.97)],
-              ),
-              border: Border.all(color: Colors.white.withValues(alpha: 0.10)),
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(height),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 22, sigmaY: 22),
+        child: Container(
+          height: height,
+          padding: const EdgeInsets.all(5),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(height),
+            // frosted glass: dark tint that lets the page show through, with a light rim
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [const Color(0xFF2A3D31).withValues(alpha: 0.55), const Color(0xFF10231A).withValues(alpha: 0.62)],
             ),
-            child: Row(
-              children: [
-                for (int i = 0; i < items.length; i++)
-                  Expanded(child: _tab(i, height - 10)),
-              ],
-            ),
+            border: Border.all(color: Colors.white.withValues(alpha: 0.22)),
           ),
+          child: Row(children: [for (int i = 0; i < items.length; i++) Expanded(child: _tab(i, height - 10))]),
         ),
       ),
     );
@@ -112,9 +105,9 @@ class KbNavBar extends StatelessWidget {
           curve: Curves.easeOutCubic,
           height: h,
           decoration: BoxDecoration(
-            color: selected ? const Color(0xFF071209) : Colors.transparent,
+            color: selected ? Colors.black.withValues(alpha: 0.38) : Colors.transparent,
             borderRadius: BorderRadius.circular(h),
-            border: selected ? Border.all(color: Colors.white.withValues(alpha: 0.06)) : null,
+            border: selected ? Border.all(color: Colors.white.withValues(alpha: 0.12)) : null,
           ),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -122,8 +115,11 @@ class KbNavBar extends StatelessWidget {
               AnimatedScale(
                 duration: const Duration(milliseconds: 260),
                 scale: selected ? 1.08 : 1,
-                child: Icon(selected ? item.activeIcon : item.icon,
-                    size: 23, color: selected ? Colors.white : const Color(0xFFD5DAD7)),
+                child: Icon(
+                  selected ? item.activeIcon : item.icon,
+                  size: 23,
+                  color: selected ? Colors.white : const Color(0xFFD5DAD7),
+                ),
               ),
               const SizedBox(height: 2),
               Padding(
@@ -190,22 +186,25 @@ class _ActionRing extends StatelessWidget {
                 ],
                 stops: [0.0, 0.25, 0.5, 0.62, 0.82, 1.0],
               ),
-              boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.22), blurRadius: 18, offset: const Offset(0, 8))],
             ),
-            child: Container(
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: selected ? AppColors.ink : const Color(0xFF22342A),
-                border: Border.all(color: Colors.black.withValues(alpha: 0.35), width: 1),
-              ),
-              alignment: Alignment.center,
-              padding: const EdgeInsets.all(8),
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  label,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w800, letterSpacing: -0.3),
+            child: ClipOval(
+              child: BackdropFilter(
+                filter: ImageFilter.blur(sigmaX: 22, sigmaY: 22),
+                child: Container(
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: (selected ? AppColors.ink : const Color(0xFF22342A)).withValues(alpha: 0.62),
+                  ),
+                  alignment: Alignment.center,
+                  padding: const EdgeInsets.all(8),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      label,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w800, letterSpacing: -0.3),
+                    ),
+                  ),
                 ),
               ),
             ),

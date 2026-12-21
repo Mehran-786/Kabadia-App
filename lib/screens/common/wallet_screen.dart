@@ -6,6 +6,7 @@ import '../../services/supabase_service.dart';
 import '../../services/wallet_service.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/format.dart';
+import '../../widgets/kb_ui.dart';
 import '../../widgets/dialogs.dart';
 import '../../widgets/kb_widgets.dart';
 import '../../widgets/state_views.dart';
@@ -106,7 +107,7 @@ class _WalletScreenState extends State<WalletScreen> {
         return RefreshIndicator(
           onRefresh: () async => _reload(),
           child: ListView(
-            padding: const EdgeInsets.all(16),
+            padding: kbPagePadding(context),
             children: [
               Container(
                 padding: const EdgeInsets.all(20),

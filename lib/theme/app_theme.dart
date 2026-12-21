@@ -54,7 +54,6 @@ class _RoundBackIcon extends StatelessWidget {
           colors: [Color(0xFF26392E), Color(0xFF10231A)],
         ),
         border: Border.all(color: Colors.white.withValues(alpha: 0.10)),
-        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.18), blurRadius: 10, offset: const Offset(0, 4))],
       ),
       child: Icon(icon, color: Colors.white, size: 20),
     );
@@ -91,6 +90,7 @@ ThemeData buildTheme() {
       foregroundColor: AppColors.green900,
       elevation: 0,
       scrolledUnderElevation: 0,
+      shadowColor: Colors.transparent,
       centerTitle: false,
       leadingWidth: 64,
       toolbarHeight: 64,
@@ -162,7 +162,13 @@ ThemeData buildTheme() {
         textStyle: const TextStyle(fontWeight: FontWeight.w700),
       ),
     ),
+    // flat design: no shadows anywhere
+    shadowColor: Colors.transparent,
     floatingActionButtonTheme: const FloatingActionButtonThemeData(
+      elevation: 0,
+      focusElevation: 0,
+      hoverElevation: 0,
+      highlightElevation: 0,
       backgroundColor: AppColors.green900,
       foregroundColor: Colors.white,
       shape: StadiumBorder(),
@@ -191,22 +197,27 @@ ThemeData buildTheme() {
     ),
     dividerTheme: const DividerThemeData(color: AppColors.border, thickness: 1, space: 1),
     dialogTheme: DialogThemeData(
+      elevation: 0,
       backgroundColor: Colors.white,
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
       titleTextStyle: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: AppColors.green900),
     ),
     bottomSheetTheme: const BottomSheetThemeData(
+      elevation: 0,
+      modalElevation: 0,
       backgroundColor: Colors.white,
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
     ),
     snackBarTheme: SnackBarThemeData(
+      elevation: 0,
       behavior: SnackBarBehavior.floating,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
       contentTextStyle: const TextStyle(fontWeight: FontWeight.w600, color: Colors.white),
     ),
     drawerTheme: const DrawerThemeData(
+      elevation: 0,
       backgroundColor: Colors.white,
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.horizontal(right: Radius.circular(28))),
@@ -214,6 +225,11 @@ ThemeData buildTheme() {
     checkboxTheme: CheckboxThemeData(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
       fillColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? AppColors.green900 : null),
+    ),
+    popupMenuTheme: PopupMenuThemeData(
+      elevation: 0,
+      color: Colors.white,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18), side: const BorderSide(color: AppColors.border)),
     ),
     progressIndicatorTheme: const ProgressIndicatorThemeData(color: AppColors.green700),
     pageTransitionsTheme: const PageTransitionsTheme(builders: {

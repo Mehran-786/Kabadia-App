@@ -39,6 +39,7 @@ class _AdminHomeState extends State<AdminHome> {
       const AnalyticsTab(),
     ];
     return Scaffold(
+      extendBody: true, // the page scrolls behind the see-through bottom bar
       appBar: kbHomeBar(title: _titles[_index], greetName: _index == 0 ? widget.user.fullName.split(' ').first : null),
       drawer: AppDrawer(
         user: widget.user,

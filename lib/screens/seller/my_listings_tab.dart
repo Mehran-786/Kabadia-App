@@ -31,7 +31,7 @@ class _MyListingsTabState extends State<MyListingsTab> {
     return RefreshIndicator(
       onRefresh: () async => reload(),
       child: ListView.builder(
-        padding: const EdgeInsets.all(12),
+        padding: kbPagePadding(context, 12),
         itemCount: list.length,
         itemBuilder: (context, i) {
           final l = list[i];

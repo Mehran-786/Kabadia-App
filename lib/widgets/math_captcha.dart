@@ -73,40 +73,26 @@ class MathCaptchaState extends State<MathCaptcha> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    // only the sum and the answer box: "12 - 8 =  [   ]"
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Container(
-          padding: const EdgeInsets.fromLTRB(16, 10, 6, 10),
-          decoration: BoxDecoration(gradient: AppColors.limeGradient, borderRadius: BorderRadius.circular(18)),
-          child: Row(
-            children: [
-              const Icon(Icons.verified_user_outlined, color: AppColors.green900, size: 20),
-              const SizedBox(width: 8),
-              const Expanded(
-                child: Text("I'm not a robot",
-                    style: TextStyle(fontWeight: FontWeight.w600, color: AppColors.green900, fontSize: 13)),
-              ),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                decoration: BoxDecoration(color: AppColors.ink, borderRadius: BorderRadius.circular(12)),
-                child: Text('$_a $_op $_b = ?',
-                    style: const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w800, letterSpacing: 0.5)),
-              ),
-              IconButton(
-                tooltip: 'New sum',
-                onPressed: refresh,
-                icon: const Icon(Icons.refresh_rounded, color: AppColors.green900),
-              ),
-            ],
-          ),
+          height: 56,
+          alignment: Alignment.center,
+          padding: const EdgeInsets.symmetric(horizontal: 18),
+          decoration: BoxDecoration(color: AppColors.ink, borderRadius: BorderRadius.circular(18)),
+          child: Text('$_a $_op $_b =',
+              style: const TextStyle(color: Colors.white, fontSize: 19, fontWeight: FontWeight.w800, letterSpacing: 0.5)),
         ),
-        const SizedBox(height: 10),
-        TextFormField(
-          controller: _answerController,
-          keyboardType: TextInputType.number,
-          decoration: const InputDecoration(labelText: 'Answer', prefixIcon: Icon(Icons.calculate_outlined)),
-          validator: _validate,
+        const SizedBox(width: 10),
+        Expanded(
+          child: TextFormField(
+            controller: _answerController,
+            keyboardType: TextInputType.number,
+            decoration: const InputDecoration(hintText: 'Answer'),
+            validator: _validate,
+          ),
         ),
       ],
     );

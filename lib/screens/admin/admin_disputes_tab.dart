@@ -68,7 +68,7 @@ class _AdminDisputesTabState extends State<AdminDisputesTab> {
     return RefreshIndicator(
       onRefresh: () async => _reload(),
       child: ListView.builder(
-        padding: const EdgeInsets.all(12),
+        padding: kbPagePadding(context, 12),
         itemCount: list.length,
         itemBuilder: (context, i) {
           final d = list[i];

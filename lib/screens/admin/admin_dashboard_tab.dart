@@ -46,7 +46,7 @@ class _AdminDashboardTabState extends State<AdminDashboardTab> {
         return RefreshIndicator(
           onRefresh: () async => _reload(),
           child: ListView(
-            padding: const EdgeInsets.all(16),
+            padding: kbPagePadding(context),
             children: [
               IntrinsicHeight(
                 child: Row(

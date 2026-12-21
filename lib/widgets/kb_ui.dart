@@ -335,7 +335,7 @@ class SettingsGroup extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(24),
-        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.04), blurRadius: 18, offset: const Offset(0, 6))],
+        border: Border.all(color: AppColors.border),
       ),
       child: Column(
         children: [
@@ -500,4 +500,10 @@ class KbTabBar extends StatelessWidget implements PreferredSizeWidget {
       ),
     );
   }
+}
+
+// Padding for a scrolling page inside a home tab: the extra bottom space (the height of the
+// see-through bottom bar, given by Scaffold.extendBody) lets the last item scroll above the bar.
+EdgeInsets kbPagePadding(BuildContext context, [double all = 16]) {
+  return EdgeInsets.fromLTRB(all, all, all, all + MediaQuery.paddingOf(context).bottom);
 }

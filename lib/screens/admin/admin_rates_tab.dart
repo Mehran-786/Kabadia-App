@@ -4,6 +4,7 @@ import '../../services/rate_service.dart';
 import '../../services/supabase_service.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/format.dart';
+import '../../widgets/kb_ui.dart';
 import '../../widgets/dialogs.dart';
 import '../../widgets/kb_widgets.dart';
 import '../../widgets/state_views.dart';
@@ -72,7 +73,7 @@ class _AdminRatesTabState extends State<AdminRatesTab> {
         return RefreshIndicator(
           onRefresh: () async => _reload(),
           child: ListView(
-            padding: const EdgeInsets.all(12),
+            padding: kbPagePadding(context, 12),
             children: [
               for (final m in materialKeys)
                 Card(

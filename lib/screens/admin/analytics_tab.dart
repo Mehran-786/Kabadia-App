@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../services/admin_service.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/format.dart';
+import '../../widgets/kb_ui.dart';
 import '../../widgets/kb_widgets.dart';
 import '../../widgets/state_views.dart';
 
@@ -66,7 +67,7 @@ class _AnalyticsTabState extends State<AnalyticsTab> {
         return RefreshIndicator(
           onRefresh: () async => _reload(),
           child: ListView(
-            padding: const EdgeInsets.all(16),
+            padding: kbPagePadding(context),
             children: [
               const SectionTitle('Listings by status'),
               Card(

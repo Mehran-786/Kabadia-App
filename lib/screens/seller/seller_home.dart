@@ -48,6 +48,7 @@ class _SellerHomeState extends State<SellerHome> {
       const HistoryTab(),
     ];
     return Scaffold(
+      extendBody: true, // the page scrolls behind the see-through bottom bar
       appBar: kbHomeBar(title: _titles[_index], greetName: _index == 0 ? user.fullName.split(' ').first : null),
       drawer: AppDrawer(
         user: user,

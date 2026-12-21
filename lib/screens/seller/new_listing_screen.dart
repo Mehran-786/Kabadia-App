@@ -5,6 +5,7 @@ import '../../services/photo_service.dart';
 import '../../services/supabase_service.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/format.dart';
+import '../../widgets/kb_ui.dart';
 import '../../widgets/kb_widgets.dart';
 import '../../widgets/listing_form_parts.dart';
 import '../common/listing_detail_screen.dart';
@@ -133,7 +134,7 @@ class _NewListingScreenState extends State<NewListingScreen> {
       );
     }
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
+      padding: kbPagePadding(context),
       child: Form(
         key: _formKey,
         child: Column(
